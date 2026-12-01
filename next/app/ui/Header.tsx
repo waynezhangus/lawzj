@@ -1,127 +1,99 @@
 import Link from 'next/link';
-import LanguageSwitcher from './LanguageSwitcher'; // Adjust path if needed
 import { Dictionary } from '@/app/dictionaries/dictionaries';
+import BrandMark from './BrandMark';
+import HeaderShell from './HeaderShell';
+import { ChevronDown, Search } from './icons';
+import LanguageSwitcher from './LanguageSwitcher';
+import MobileNav from './MobileNav';
+import { getNavItems } from './navigation';
+import WechatModal from './WechatModal';
 
 interface HeaderProps {
   dict: Dictionary;
   lang: string;
 }
 
+const navLink =
+  'relative py-1 transition hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-brand-300 after:transition-transform after:duration-300 hover:after:scale-x-100';
+
 export default function Header({ dict, lang }: HeaderProps) {
+  const items = getNavItems(lang, dict.header.nav);
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
-        {/* Logo Section */}
-        <Link href={`/${lang}`} className="flex flex-col">
-          <span className="text-xl font-bold tracking-wide text-slate-900">
-            {dict.header.logoTitle}
-          </span>
-          <span className="text-[10px] text-slate-500 uppercase tracking-wider">
-            {dict.header.logoSubtitle}
+    <HeaderShell>
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-5 sm:gap-6 transition-[height] duration-300 group-data-scrolled/header:h-16 sm:px-6 lg:px-8">
+        {/* Logo */}
+        <Link href={`/${lang}`} className="group flex min-w-0 items-center gap-3">
+          <BrandMark className="size-9 shrink-0 transition-transform duration-700 ease-out group-hover:rotate-90" />
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate text-[15px] font-semibold text-white sm:text-base sm:tracking-wide">
+              {dict.header.logoTitle}
+            </span>
+            <span className="truncate text-[10px] uppercase tracking-[0.08em] text-brand-300/80 sm:tracking-[0.18em]">
+              {dict.header.logoSubtitle}
+            </span>
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden h-full items-center gap-8 text-sm font-medium text-slate-700 md:flex">
-          {/* About Us Dropdown */}
-          <div className="group relative flex h-full items-center">
-            <Link href={`/${lang}/about`} className="transition hover:text-slate-900">
-              {dict.header.nav.about}
-            </Link>
-            <div className="absolute left-0 top-full hidden w-48 rounded-xl border border-slate-100 bg-white p-2 shadow-lg group-hover:block">
-              <Link
-                href={`/${lang}/about/headquarters`}
-                className="block rounded-lg px-4 py-2 text-sm hover:bg-slate-50 hover:text-slate-900"
-              >
-                {dict.header.nav.aboutHeadquarters}
+        {/* Desktop navigation */}
+        <nav className="hidden h-full items-center gap-8 text-sm text-brand-100/80 lg:flex">
+          {items.map(item =>
+            item.children ? (
+              <div key={item.href} className="group relative flex h-full items-center">
+                <Link href={item.href} className={`${navLink} flex items-center gap-1`}>
+                  {item.label}
+                  <ChevronDown className="size-3.5 opacity-60 transition duration-300 group-hover:rotate-180" />
+                </Link>
+                <div className="invisible absolute left-1/2 top-full w-56 -translate-x-1/2 translate-y-1 pt-1 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="rounded-2xl border border-white/10 bg-brand-950 p-1.5 shadow-2xl shadow-black/40">
+                    {item.children.map(child => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        className="block rounded-xl px-4 py-2.5 text-brand-100/80 transition hover:bg-white/5 hover:text-white"
+                      >
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <Link key={item.href} href={item.href} className={navLink}>
+                {item.label}
               </Link>
-              <Link
-                href={`/${lang}/about/dalian`}
-                className="block rounded-lg px-4 py-2 text-sm hover:bg-slate-50 hover:text-slate-900"
-              >
-                {dict.header.nav.aboutDalian}
-              </Link>
-              <Link
-                href={`/${lang}/about/locations`}
-                className="block rounded-lg px-4 py-2 text-sm hover:bg-slate-50 hover:text-slate-900"
-              >
-                {dict.header.nav.aboutLocations}
-              </Link>
-              <Link
-                href={`/${lang}/about/clients`}
-                className="block rounded-lg px-4 py-2 text-sm hover:bg-slate-50 hover:text-slate-900"
-              >
-                {dict.header.nav.aboutClients}
-              </Link>
-              <Link
-                href={`/${lang}/about/qualifications`}
-                className="block rounded-lg px-4 py-2 text-sm hover:bg-slate-50 hover:text-slate-900"
-              >
-                {dict.header.nav.aboutQualifications}
-              </Link>
-            </div>
-          </div>
-
-          <Link href={`/${lang}/professionals`} className="transition hover:text-slate-900">
-            {dict.header.nav.professionals}
-          </Link>
-
-          {/* Expertise Dropdown */}
-          <div className="group relative flex h-full items-center">
-            <Link href={`/${lang}/expertise`} className="transition hover:text-slate-900">
-              {dict.header.nav.expertise}
-            </Link>
-            <div className="absolute left-0 top-full hidden w-48 rounded-xl border border-slate-100 bg-white p-2 shadow-lg group-hover:block">
-              <Link
-                href={`/${lang}/expertise/practices`}
-                className="block rounded-lg px-4 py-2 text-sm hover:bg-slate-50 hover:text-slate-900"
-              >
-                {dict.header.nav.expertisePractices}
-              </Link>
-              <Link
-                href={`/${lang}/expertise/sectors`}
-                className="block rounded-lg px-4 py-2 text-sm hover:bg-slate-50 hover:text-slate-900"
-              >
-                {dict.header.nav.expertiseSectors}
-              </Link>
-              <Link
-                href={`/${lang}/expertise/services`}
-                className="block rounded-lg px-4 py-2 text-sm hover:bg-slate-50 hover:text-slate-900"
-              >
-                {dict.header.nav.expertiseServices}
-              </Link>
-            </div>
-          </div>
-
-          <Link href={`/${lang}/news`} className="transition hover:text-slate-900">
-            {dict.header.nav.news}
-          </Link>
+            )
+          )}
         </nav>
 
-        {/* Action Buttons: Search & Language */}
-        <div className="flex items-center gap-4">
-          <button aria-label="Search" className="text-slate-500 transition hover:text-slate-900">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
+        {/* Actions */}
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <button
+            type="button"
+            aria-label={dict.header.search}
+            className="hidden size-9 place-items-center rounded-full text-brand-100/80 transition hover:bg-white/5 hover:text-white sm:grid"
+          >
+            <Search className="size-4.5" />
           </button>
-          <div className="h-4 w-px bg-slate-200"></div>
-
-          {/* Client Component for Language Switching */}
-          <LanguageSwitcher currentLang={lang} />
+          <LanguageSwitcher currentLang={lang} label={dict.header.language} />
+          <WechatModal
+            buttonText={dict.header.contact}
+            labels={dict.wechat}
+            buttonClassName="ml-2 hidden rounded-full bg-white px-5 py-2 text-sm font-semibold text-brand-900 shadow-[0_8px_30px_-10px_rgb(175_206_221/0.6)] transition hover:bg-brand-100 lg:inline-flex"
+          />
+          <MobileNav
+            items={items}
+            lang={lang}
+            labels={{
+              open: dict.header.openMenu,
+              close: dict.header.closeMenu,
+              contact: dict.header.contact,
+            }}
+            wechat={dict.wechat}
+            phone={dict.footer.address.phone}
+          />
         </div>
       </div>
-    </header>
+    </HeaderShell>
   );
 }

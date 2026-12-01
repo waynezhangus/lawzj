@@ -4,6 +4,34 @@ Create your own .env
 
 `cp .env.template .env`
 
+## Local development
+
+Requires [Node.js](https://nodejs.org) 24 or newer (CI and the Docker image use 26) and pnpm
+(`npm install -g pnpm`).
+
+```sh
+cd next
+pnpm install   # first time, and after dependencies change
+pnpm dev
+```
+
+Open <http://localhost:3000> (or the URL printed in the terminal if port 3000 is busy). It
+redirects to `/zh` or `/en` depending on your browser language; go to
+<http://localhost:3000/zh> or <http://localhost:3000/en> to view a specific one. Edits to the code
+or to the page text in `next/app/dictionaries/zh.json` / `en.json` appear as soon as you save.
+Stop the server with `Ctrl+C`.
+
+The home page needs no database or `.env`; only the `/db` routes and the `pnpm db:*` scripts use
+`DATABASE_URL`.
+
+Before pushing, you can check what CI will run and preview the production build:
+
+```sh
+pnpm lint
+pnpm build
+pnpm start     # serves the production build on http://localhost:3000
+```
+
 ## Deployment
 
 Pushing to `main` (changes under `next/`, `caddy/`, `compose.yaml` or the workflow)

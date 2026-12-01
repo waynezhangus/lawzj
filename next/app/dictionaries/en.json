@@ -19,15 +19,33 @@
       "expertiseSectors": "Sectors",
       "expertiseServices": "Services",
       "news": "News & Insights"
-    }
+    },
+    "contact": "Contact Us",
+    "search": "Search",
+    "language": "Change language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "wechat": {
+    "title": "Follow us on WeChat",
+    "description": "Scan to follow ZhuoJian Dalian for the latest legal insights and online consultation.",
+    "qrAlt": "QR code for the ZhuoJian Dalian WeChat Official Account",
+    "close": "Close"
   },
   "home": {
     "hero": {
-      "label": "ZhuoJian (Dalian) Law Firm",
-      "title": "Legal × Financial × Tax\nIntegrated Professional Services",
+      "eyebrow": "Guangdong ZhuoJian Law Firm · Dalian Office",
+      "srTitle": "Integrated legal, financial and tax professional services",
+      "pillars": ["Legal", "Financial", "Tax"],
+      "pillarsAlt": ["法律", "财务", "税务"],
+      "taglineAccent": "Integrated",
+      "taglineRest": "Professional Services",
       "description": "Relying on a nationwide network of lawyers and localized service capabilities, we provide efficient, professional, one-stop legal solutions for enterprises and individuals.",
       "ctaPrimary": "Contact Us",
-      "ctaSecondary": "Learn More"
+      "ctaSecondary": "Explore Our Approach",
+      "diagramCenter": "Integrated",
+      "diagramCenterAlt": "一体化",
+      "diagramLabel": "Diagram: legal, financial and tax expertise overlap to form one integrated solution"
     },
     "stats": [
       {
@@ -47,6 +65,57 @@
         "label": "Dalian Office Space"
       }
     ],
+    "integration": {
+      "label": "OUR APPROACH",
+      "title": "One team, three professional lenses",
+      "description": "Business problems are rarely just legal problems. Our lawyers work with finance and tax professionals on the same matter, weighing deal structure, financial impact and tax cost together to deliver one plan you can act on.",
+      "hint": "Pick a business scenario to see how the three disciplines work together.",
+      "outcomeLabel": "Integrated outcome",
+      "scenarios": [
+        {
+          "name": "M&A and Restructuring",
+          "legal": "Deal structuring, legal due diligence, and drafting and negotiating the transaction documents.",
+          "financial": "Financial due diligence, valuation review, and modelling of earn-outs and valuation-adjustment terms.",
+          "tax": "Comparing the tax cost of each restructuring route and assessing eligibility for special tax treatment.",
+          "outcome": "A safer deal, predictable costs and a smoother integration."
+        },
+        {
+          "name": "Equity Financing & Investment",
+          "legal": "Investment and shareholder agreements, corporate governance and control arrangements.",
+          "financial": "Financial models and valuation, use of proceeds and return analysis.",
+          "tax": "Tax planning for holding structures and the tax treatment of equity incentives.",
+          "outcome": "Capital raised, control retained, tax kept efficient."
+        },
+        {
+          "name": "Bankruptcy & Reorganization",
+          "legal": "Administrator duties, review of creditor claims, and drafting and carrying out reorganization plans.",
+          "financial": "Asset verification alongside auditors, and solvency and recovery-rate analysis.",
+          "tax": "Tax treatment of debt-restructuring gains and the tax cost of asset disposals.",
+          "outcome": "The most value for creditors, and a real chance at a fresh start."
+        },
+        {
+          "name": "NPL Disposal",
+          "legal": "Verifying claims and the validity of security, and planning litigation and enforcement.",
+          "financial": "Portfolio valuation and recovery cash-flow projections.",
+          "tax": "The VAT and income-tax impact of each disposal route.",
+          "outcome": "A clear view of the risk and an accurate view of the return."
+        },
+        {
+          "name": "Compliance & Risk Control",
+          "legal": "Compliance frameworks, contract management and review of internal policies.",
+          "financial": "Internal-control review, and spotting cash-management and related-party risks.",
+          "tax": "Tax health checks, invoicing and filing compliance.",
+          "outcome": "Risks resolved before they become disputes."
+        },
+        {
+          "name": "Family Wealth & Succession",
+          "legal": "Wills, marital property agreements and family trust structures.",
+          "financial": "Mapping family assets and business equity, and keeping personal and business assets separate.",
+          "tax": "Tax planning for passing on wealth and transferring assets.",
+          "outcome": "Wealth passed on safely and in good order."
+        }
+      ]
+    },
     "about": {
       "label": "ABOUT US",
       "title": "National Network, Local Expertise",
@@ -55,19 +124,39 @@
         "Founded in 2007 and headquartered in the Shenzhen CBD, ZhuoJian Law Firm has established multiple branches domestically and overseas. We continue to advance our international development and have obtained vital qualifications, including Provincial Level 1 Bankruptcy Administrator, Patent Agency, and Trademark Agency.",
         "The Dalian branch adheres to the development philosophy of 'seeking excellence over size.' We emphasize an integrated 'Legal + Financial + Tax' service model to provide clients with professional, diligent, and efficient comprehensive legal services."
       ],
+      "dalian": {
+        "label": "Rooted in Dalian",
+        "city": "Dalian",
+        "cityAlt": "大连",
+        "description": "Dalian is a leading coastal city in northern China: a centre for finance and commodity trading, and a shipping and logistics hub for Northeast Asia. Backed by our headquarters' resources and brand, the Dalian office aims to be one of the most innovative law firms in Northeast China.",
+        "tags": [
+          "Coastal hub of northern China",
+          "Finance & commodity trading centre",
+          "Northeast Asian shipping hub"
+        ]
+      },
+      "philosophy": {
+        "label": "Our Philosophy",
+        "quote": "Not the largest, but the finest.",
+        "alt": "不求最大，但求最精",
+        "description": "A lean team with refined expertise. We reject the mediocre and keep innovating, always pushing ourselves toward excellence."
+      },
       "promise": {
         "title": "Our Commitment",
         "items": [
           {
-            "label": "Benevolence:",
+            "char": "仁",
+            "label": "Benevolence",
             "desc": "Holding goodwill toward every client."
           },
           {
-            "label": "Dedication:",
+            "char": "热",
+            "label": "Dedication",
             "desc": "Serving every client with enthusiasm."
           },
           {
-            "label": "Craftsmanship:",
+            "char": "匠",
+            "label": "Craftsmanship",
             "desc": "Turning every case into a masterpiece."
           }
         ]
@@ -93,6 +182,7 @@
     "strengths": {
       "label": "WHY CHOOSE US",
       "title": "Our Core Strengths",
+      "description": "A multidisciplinary team and a nationwide network, delivering legal depth with real commercial value.",
       "items": [
         {
           "title": "Integrated Service Model",
@@ -110,7 +200,17 @@
           "title": "Rich Practical Experience",
           "description": "Extensive experience handling litigation and bankruptcy consulting projects for large enterprises and listed companies, demonstrating our capability in complex matters."
         }
-      ]
+      ],
+      "team": {
+        "credentialsLabel": "Our lawyers also hold",
+        "credentials": ["CPA qualifications", "Securities qualifications", "Fund qualifications"],
+        "backgroundsLabel": "Former roles",
+        "backgrounds": [
+          "Audit project managers for listed companies at major accounting firms",
+          "CFO of a listed company",
+          "General manager of a large engineering company"
+        ]
+      }
     },
     "qualifications": {
       "label": "QUALIFICATIONS",
@@ -135,6 +235,14 @@
         "Major Commercial Litigation & Arbitration",
         "Asset Reorganization & Bankruptcy Management"
       ]
+    },
+    "contact": {
+      "label": "CONTACT",
+      "title": "Let law, finance and tax work together for your business",
+      "description": "Follow ZhuoJian Dalian on WeChat or call our Dalian office, and we will connect you with the right team.",
+      "wechat": "Chat on WeChat",
+      "call": "Call the Dalian office",
+      "officeLabel": "Dalian Office"
     }
   },
   "footer": {
@@ -142,6 +250,7 @@
       "name": "ZhuoJian (Dalian) Law Firm",
       "description": "Relying on a nationwide network of lawyers and localized service capabilities, we provide efficient, professional, one-stop legal solutions for enterprises and individuals."
     },
+    "wordmark": "ZhuoJian Dalian",
     "links": {
       "quickLinksTitle": "Quick Links",
       "about": "About Us",

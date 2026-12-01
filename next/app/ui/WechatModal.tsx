@@ -1,97 +1,137 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import BrandMark from './BrandMark';
+import { Close } from './icons';
+import { lockScroll, unlockScroll } from './scrollLock';
+
+export interface WechatLabels {
+  title: string;
+  description: string;
+  qrAlt: string;
+  close: string;
+}
 
 interface WechatModalProps {
   buttonText: string;
   buttonClassName: string;
+  labels: WechatLabels;
+  /** Optional custom button content (e.g. text plus an icon). Defaults to buttonText. */
+  children?: ReactNode;
 }
 
-export default function WechatModal({ buttonText, buttonClassName }: WechatModalProps) {
-  const [isOpen, setIsOpen] = useState(false);
+const corners = [
+  'left-0 top-0 border-l-2 border-t-2 rounded-tl-xl',
+  'right-0 top-0 border-r-2 border-t-2 rounded-tr-xl',
+  'left-0 bottom-0 border-l-2 border-b-2 rounded-bl-xl',
+  'right-0 bottom-0 border-r-2 border-b-2 rounded-br-xl',
+];
 
-  // Allow closing the modal with the Escape key for better accessibility
+export default function WechatModal({
+  buttonText,
+  buttonClassName,
+  labels,
+  children,
+}: WechatModalProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const titleId = useId();
+
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
+    if (!isOpen) return;
+    const trigger = triggerRef.current;
+    lockScroll();
+    closeRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsOpen(false);
     };
-    if (isOpen) window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
-
-  // Prevent scrolling on the body when the modal is open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', onKeyDown);
+      unlockScroll();
+      trigger?.focus({ preventScroll: true });
     };
   }, [isOpen]);
 
   return (
     <>
-      {/* The Trigger Button */}
-      <button onClick={() => setIsOpen(true)} className={buttonClassName}>
-        {buttonText}
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setIsOpen(true)}
+        aria-haspopup="dialog"
+        className={buttonClassName}
+      >
+        {children ?? buttonText}
       </button>
 
-      {/* The Modal Overlay */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-100 flex items-center justify-center bg-slate-900/60 p-2 sm:p-4 backdrop-blur-sm transition-opacity"
-          onClick={() => setIsOpen(false)} // Clicking the overlay closes the modal
-        >
-          {/* The Modal Content Container */}
+      {/* Portalled so headers with backdrop-filter or transformed ancestors can't trap it. */}
+      {isOpen &&
+        createPortal(
           <div
-            className="relative w-full max-w-sm scale-100 transform rounded-3xl bg-white px-3 py-8 sm:p-8 text-center shadow-2xl transition-transform"
-            onClick={e => e.stopPropagation()} // Clicking inside prevents closing
+            className="anim-fade fixed inset-0 z-100 flex items-center justify-center bg-ink/70 p-4 backdrop-blur-md [animation-duration:0.3s]"
+            onClick={() => setIsOpen(false)}
           >
-            {/* Close Icon (X) */}
-            <button
-              onClick={() => setIsOpen(false)}
-              className="absolute right-5 top-5 rounded-full p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
-              aria-label="Close"
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+              className="anim-modal relative w-full max-w-sm overflow-hidden rounded-4xl bg-white text-center shadow-2xl shadow-black/40"
+              onClick={e => e.stopPropagation()}
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
+              <div className="relative overflow-hidden bg-brand-900 px-8 pb-20 pt-9 text-white">
+                <div aria-hidden="true" className="bg-grid absolute inset-0" />
+                <div
+                  aria-hidden="true"
+                  className="absolute -right-16 -top-16 size-48 rounded-full bg-[radial-gradient(closest-side,rgb(121_163_185/0.45),transparent)]"
                 />
-              </svg>
-            </button>
-
-            {/* Modal Content */}
-            <h3 className="text-xl font-bold text-slate-900">关注微信公众号</h3>
-            <p className="mt-2 text-sm tracking-tight text-slate-500 whitespace-nowrap">
-              扫码关注卓建大连，获取最新法律资讯与在线咨询服务
-            </p>
-
-            <div className="mx-auto mt-6 overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 p-3 shadow-inner">
-              <div className="relative aspect-square w-full rounded-xl bg-white">
-                <Image
-                  src="/wechat-qr.jpg"
-                  alt="WeChat Official Account QR Code"
-                  fill
-                  sizes="(max-width: 640px) 100vw, 384px"
-                  className="object-contain p-2"
-                />
+                <BrandMark className="relative mx-auto size-10" />
+                <h3 id={titleId} className="heading relative mt-4 text-2xl">
+                  {labels.title}
+                </h3>
+                <p className="relative mx-auto mt-2 max-w-68 text-sm leading-6 text-brand-100/80">
+                  {labels.description}
+                </p>
               </div>
+
+              <div className="relative -mt-14 px-8 pb-9">
+                <div className="relative mx-auto w-full max-w-60 rounded-3xl bg-white p-4 shadow-xl shadow-brand-900/15 ring-1 ring-brand-100">
+                  {corners.map(corner => (
+                    <span
+                      key={corner}
+                      aria-hidden="true"
+                      className={`absolute size-6 border-brand-700 ${corner}`}
+                    />
+                  ))}
+                  <div className="relative aspect-square w-full">
+                    <Image
+                      src="/wechat-qr.jpg"
+                      alt={labels.qrAlt}
+                      fill
+                      sizes="240px"
+                      className="object-contain"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label={labels.close}
+                className="absolute right-4 top-4 grid size-9 place-items-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
+              >
+                <Close className="size-5" />
+              </button>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }

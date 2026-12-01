@@ -1,26 +1,477 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Language-aware variants that follow <html lang>: `zh:text-xl`, `en:italic`. */
+@custom-variant zh (&:lang(zh));
+@custom-variant en (&:lang(en));
+
+/*
+ * Brand palette, sampled from the favicon: a navy diamond (#153154 / #1d588c)
+ * crossed by three ice-blue strokes (#79a3b9 → #dfeef6).
+ */
+@theme {
+  --color-ink: #081426;
+  --color-brand-950: #0c1d36;
+  --color-brand-900: #153154;
+  --color-brand-800: #183f69;
+  --color-brand-700: #1d588c;
+  --color-brand-600: #2f6c9e;
+  --color-brand-500: #446d8d;
+  --color-brand-400: #79a3b9;
+  --color-brand-300: #afcedd;
+  --color-brand-200: #cde4ef;
+  --color-brand-100: #dfeef6;
+  --color-brand-50: #f2f8fb;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* next/font defines these variables on <html>; CJK falls back to the system fonts below. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans:
+    var(--font-geist-sans), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
+    'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display:
+    var(--font-instrument-serif), var(--font-noto-serif-sc), 'Songti SC', STSong,
+    'Noto Serif CJK SC', serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+    scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-brand-950);
+  }
+
+  ::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-brand-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Typography ---------- */
+
+/*
+ * Display face: Instrument Serif for Latin, Noto Serif SC for Chinese.
+ * Instrument Serif ships a single weight, so synthesis is off to keep Latin
+ * glyphs crisp while Chinese headings use a heavier weight.
+ */
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+
+  &:lang(zh) {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* ---------- Surfaces ---------- */
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line, rgb(255 255 255 / 0.05)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line, rgb(255 255 255 / 0.05)) 1px, transparent 1px);
+  background-size: var(--grid-size, 64px) var(--grid-size, 64px);
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(var(--dot-color, rgb(21 49 84 / 0.13)) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+@utility bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero glow that follows the pointer (PageEffects sets --mx / --my). */
+.spot-hero {
+  background: radial-gradient(
+    680px circle at var(--mx, 72%) var(--my, 28%),
+    rgb(121 163 185 / 0.16),
+    transparent 65%
+  );
+}
+
+/* Card whose 1px border lights up under the pointer. */
+.spot-card {
+  position: relative;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.spot-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(175 206 221 / 0.7),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.spot-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.spot-card > *::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(121 163 185 / 0.12),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.spot-card:hover::before,
+.spot-card:hover > *::before {
+  opacity: 1;
+}
+
+/* ---------- Motion ---------- */
+
+@property --n {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.75rem, 0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes x-in {
+  from {
+    opacity: 0;
+    transform: rotate(-135deg) scale(0.3);
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 5%), var(--drift-y, -4%), 0) scale(1.1);
+  }
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes venn-assemble {
+  from {
+    opacity: 0;
+    transform: translate(var(--ax), var(--ay));
+  }
+}
+
+@keyframes venn-breathe {
+  50% {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+@keyframes halo {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes flow-in {
+  to {
+    stroke-dashoffset: 28;
+  }
+}
+
+@keyframes strand {
+  from {
+    stroke-dashoffset: 18;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wave {
+  to {
+    transform: translateX(-1200px);
+  }
+}
+
+@keyframes beam {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    transform: translate3d(0, 200%, 0);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes count {
+  from {
+    --n: var(--from, 0);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0) scale(0.97);
+  }
+}
+
+/* Entrance animations. Stagger with an inline --d (see app/ui/home/utils.ts). */
+@utility anim-rise {
+  animation: rise 1s var(--ease-out-expo) var(--d, 0ms) both;
+}
+
+@utility anim-fade {
+  animation: fade-in 1.2s ease-out var(--d, 0ms) both;
+}
+
+@utility anim-scale {
+  animation: scale-in 1.4s var(--ease-out-expo) var(--d, 0ms) both;
+}
+
+@utility anim-x {
+  animation: x-in 1s var(--ease-out-expo) var(--d, 0ms) both;
+}
+
+@utility anim-modal {
+  animation: modal-in 0.5s var(--ease-out-expo) both;
+}
+
+@utility anim-drift {
+  animation: drift 20s ease-in-out infinite;
+}
+
+/* Hero words: rise in, then a single light sweep across the letters. */
+.hero-word {
+  background-image: linear-gradient(
+    100deg,
+    #fff 0%,
+    #fff 40%,
+    var(--color-brand-300) 50%,
+    #fff 60%,
+    #fff 100%
+  );
+  background-size: 250% 100%;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    rise 1s var(--ease-out-expo) var(--d, 0ms) both,
+    shine 2.2s ease-in-out calc(var(--d, 0ms) + 1.3s) both;
+}
+
+/* Animated number: renders --to, counting up from --from. */
+.count {
+  --n: var(--to);
+  counter-reset: n var(--n);
+  animation: count 2.4s var(--ease-out-expo) var(--d, 0ms) both;
+}
+
+.count::after {
+  content: counter(n);
+}
+
+/* SVG helpers. view-box origin = the centre of a square viewBox. */
+.svg-rotate {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: rotate var(--dur, 120s) linear infinite;
+}
+
+.svg-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 1s var(--ease-out-expo) var(--d, 1.2s) both;
+}
+
+.svg-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: halo 2.8s ease-out infinite;
+}
+
+.svg-flow {
+  animation: flow-in 2.4s linear infinite;
+}
+
+.svg-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.4s var(--ease-out-expo) var(--d, 0ms) forwards;
+}
+
+.venn {
+  animation:
+    venn-assemble 1.8s var(--ease-out-expo) 0.35s backwards,
+    venn-breathe 9s ease-in-out var(--bd, 2.2s) infinite;
+}
+
+.strand-pulse {
+  stroke-dasharray: 18 120;
+  animation: strand 3.6s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0ms) infinite both;
+}
+
+.wave {
+  animation: wave var(--dur, 14s) linear infinite;
+}
+
+.beam {
+  animation: beam 6.5s cubic-bezier(0.45, 0, 0.55, 1) var(--d, 0ms) infinite both;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 70s) linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Scenario explorer: only the visible panel animates its rows in. */
+.scenario-panel[data-active] .stagger {
+  animation: rise 0.8s var(--ease-out-expo) var(--d, 0ms) both;
+}
+
+/*
+ * Scroll reveal. PageEffects adds .reveal-armed to <html> after hydration and
+ * .is-in as each element scrolls into view. Without JS nothing is hidden.
+ */
+.reveal-armed [data-reveal] {
+  transition:
+    opacity 1s var(--ease-out-expo),
+    transform 1s var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+
+.reveal-armed [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 2.5rem, 0);
+}
+
+/* Decorative loops pause while their section is off screen. */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
 }
