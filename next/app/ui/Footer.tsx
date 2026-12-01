@@ -77,7 +77,7 @@ export default function Footer({ dict }: FooterProps) {
               <br />
               {dict.footer.address.line2}
               <br />
-              <a href="tel:+86041100000000" className="mt-2 block hover:text-slate-900">
+              <a href="tel:+86041185990800" className="mt-2 block hover:text-slate-900">
                 {dict.footer.address.phone}
               </a>
             </address>

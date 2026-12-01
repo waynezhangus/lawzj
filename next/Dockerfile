@@ -1,67 +1,46 @@
-# This Dockerfile is adapted from the official Next.js Dockerfile example
+# syntax=docker/dockerfile:1
+# Adapted from the official Next.js example:
 # https://github.com/vercel/next.js/blob/canary/examples/with-docker/Dockerfile
+#
+# The image is built in GitHub Actions, never on the 2 GB server, so the build
+# stage can use as much memory as it likes. Only the runner stage ships.
 
-FROM node:24-alpine AS base
+# Node.js 26 is the Active LTS (supported until April 2029).
+ARG NODE_IMAGE=node:26-alpine
 
-# Install dependencies only when needed
-FROM base AS deps
-# To add the missing shared libraries to alpine image
-# RUN apk add --no-cache libc6-compat
+# ---------- build ----------
+FROM ${NODE_IMAGE} AS builder
 WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1 \
+    COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
-# Limit pnpm concurrency to avoid OOM
-# ARG PNPM_CONCURRENCY=1
-# ENV PNPM_MAX_WORKERS=${PNPM_CONCURRENCY}
-# ENV PNPM_STORE_WORKERS=${PNPM_CONCURRENCY}
-# ENV NODE_OPTIONS="--max-old-space-size=512"
+# Node.js >= 25 no longer bundles Corepack. Install it so the pnpm version
+# keeps coming from "packageManager" in package.json.
+RUN npm install --global --no-audit --no-fund corepack@0.36.0 && corepack enable pnpm
 
-# Install dependencies based on preferred package manager
-COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* .npmrc* ./
-RUN \
-    if [ -f yarn.lock ]; then yarn --frozen-lockfile; \
-    elif [ -f package-lock.json ]; then npm ci; \
-    elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm i --frozen-lockfile; \
-    else echo "Lockfile not found." && exit 1; \
-    fi
+# Dependencies first: this layer stays cached until the lockfile changes.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
-# Rebuild source code only when needed
-FROM base AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN \
-    if [ -f yarn.lock ]; then yarn run build; \
-    elif [ -f package-lock.json ]; then npm run build; \
-    elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm run build; \
-    else echo "Lockfile not found." && exit 1; \
-    fi
+RUN pnpm build
 
-# Production image, copy all the files and run next
-FROM base AS runner
+# ---------- runtime ----------
+FROM ${NODE_IMAGE} AS runner
 WORKDIR /app
 
-ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
-ENV PORT=3000
-ENV HOSTNAME="0.0.0.0"
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0
 
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
+# Standalone output only contains the traced files needed at runtime.
+# https://nextjs.org/docs/app/api-reference/config/next-config-js/output
+COPY --from=builder --chown=node:node /app/public ./public
+COPY --from=builder --chown=node:node /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 
-# Set the correct permission for prerender cache
-RUN mkdir .next
-RUN chown nextjs:nodejs .next
-
-# Automatically leverage output traces to reduce image size
-# https://nextjs.org/docs/advanced-features/output-file-tracing
-COPY --from=builder --chown=nextjs:nodejs /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
-
+USER node
 EXPOSE 3000
 
-# server.js is created by next build from the standalone output
-# https://nextjs.org/docs/pages/api-reference/config/next-config-js/output
 CMD ["node", "server.js"]

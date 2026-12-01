@@ -1,8 +1,11 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  output: "standalone",
+  output: 'standalone',
+  // Caddy already compresses responses (zstd/gzip, see caddy/Caddyfile).
+  // Skipping it here frees Node's single main thread on the 2-CPU server.
+  compress: false,
+  poweredByHeader: false,
 };
 
 export default nextConfig;

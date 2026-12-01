@@ -1,9 +1,23 @@
+# Production stack for a small server (2 vCPU / 2 GB RAM / 40 GB SSD).
+# - Memory caps stop one container from starving the others (or sshd).
+# - Log rotation stops container logs from slowly filling the disk.
+
+x-logging: &logging
+  driver: local # compressed + rotated: at most 3 x 10 MB per container
+  options:
+    max-size: 10m
+    max-file: "3"
+
 services:
   next:
     image: ghcr.io/waynezhangus/lawzj-next:latest
     container_name: next
     restart: always
     env_file: .env
+    environment:
+      # Keep V8's heap well under mem_limit so it GCs instead of being OOM-killed.
+      NODE_OPTIONS: --max-old-space-size=256
+    mem_limit: 512m
     depends_on:
       postgres:
         condition: service_healthy
@@ -11,6 +25,14 @@ services:
       - 3000
     networks:
       - internal
+    healthcheck:
+      # busybox wget ships with alpine; much lighter than spawning node.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/zh"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging: *logging
 
   postgres:
     image: postgres:18-alpine
@@ -18,33 +40,37 @@ services:
     restart: always
     env_file: .env
     shm_size: 128mb
+    mem_limit: 512m
     volumes:
       - postgres:/var/lib/postgresql
     ports:
-      - 5432:5432
+      - 127.0.0.1:5432:5432
     networks:
       - internal
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
-      interval: 5s
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
       timeout: 5s
       retries: 5
+    logging: *logging
 
   caddy:
-    image: caddy:latest
+    image: caddy:2-alpine
     container_name: caddy
     restart: always
+    mem_limit: 128m
     ports:
       - "80:80"
       - "443:443"
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./caddy:/etc/caddy:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
       - next
     networks:
       - internal
+    logging: *logging
 
 volumes:
   postgres:

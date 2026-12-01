@@ -1,4 +1,4 @@
 lawdl.cn, www.lawdl.cn {
-  encode gzip zstd
-  reverse_proxy next:3000
+	encode gzip zstd
+	reverse_proxy next:3000
 }
