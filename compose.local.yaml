@@ -1,0 +1,55 @@
+# Local test stack: the production image built from this checkout, plus a
+# throwaway Postgres. Only used on your computer; the server uses compose.yaml.
+#
+#   docker compose -f compose.local.yaml up --build    # site on http://localhost:8080
+#   docker compose -f compose.local.yaml down          # stop, keep the data
+#   docker compose -f compose.local.yaml down -v       # stop and delete the data
+#
+# Everything here is a test value. Real codes and passwords live only in the
+# server's .env.
+
+# A separate project, so it never touches containers or volumes from compose.yaml.
+name: lawzj-local
+
+services:
+  next:
+    build: ./next
+    environment:
+      DATABASE_URL: postgresql://lawzj:lawzj@postgres:5432/lawzj
+      INVITE_CODE: test-invite
+      ADMIN_CODE: test-admin
+      # Same memory limits as production, so memory problems show up here first.
+      NODE_OPTIONS: --max-old-space-size=256
+    mem_limit: 512m
+    ports:
+      # Not 3000, so `pnpm dev` can run at the same time.
+      - 127.0.0.1:8080:3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/zh"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: lawzj
+      POSTGRES_PASSWORD: lawzj
+      POSTGRES_DB: lawzj
+    volumes:
+      - postgres:/var/lib/postgresql
+    ports:
+      # Also used by `pnpm dev` (see next/.env in the README).
+      - 127.0.0.1:5432:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lawzj -d lawzj"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  postgres:

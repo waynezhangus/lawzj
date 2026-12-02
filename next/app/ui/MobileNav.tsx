@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpRight, Phone } from './icons';
+import { ArrowUpRight, Phone, User } from './icons';
 import { LANGUAGES, PHONE_HREF, switchLocalePath, type NavItem } from './navigation';
 import { lockScroll, unlockScroll } from './scrollLock';
 import WechatModal, { type WechatLabels } from './WechatModal';
@@ -12,7 +12,7 @@ import WechatModal, { type WechatLabels } from './WechatModal';
 interface MobileNavProps {
   items: NavItem[];
   lang: string;
-  labels: { open: string; close: string; contact: string };
+  labels: { open: string; close: string; contact: string; account: string };
   wechat: WechatLabels;
   phone: string;
 }
@@ -122,6 +122,14 @@ export default function MobileNav({ items, lang, labels, wechat, phone }: Mobile
                   <Phone className="size-4 text-brand-300" />
                   {phone}
                 </a>
+                <Link
+                  href={`/${lang}/account`}
+                  onClick={close}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm text-white"
+                >
+                  <User className="size-4 text-brand-300" />
+                  {labels.account}
+                </Link>
               </div>
 
               <div className="anim-rise mt-8 flex gap-2" style={stagger(340)}>

@@ -52,7 +52,6 @@ export default function Footer({ dict, lang }: FooterProps) {
               </span>
             </Link>
             <p className="mt-6 max-w-sm leading-7">{dict.footer.brand.description}</p>
-            <p className="eyebrow mt-6 text-brand-300/70">{dict.home.hero.pillars.join(' × ')}</p>
           </div>
 
           {/* Quick links */}

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Dictionary } from '@/app/dictionaries/dictionaries';
 import BrandMark from './BrandMark';
 import HeaderShell from './HeaderShell';
-import { ChevronDown, Search } from './icons';
+import { ChevronDown, Search, User } from './icons';
 import LanguageSwitcher from './LanguageSwitcher';
 import MobileNav from './MobileNav';
 import { getNavItems } from './navigation';
@@ -76,6 +76,16 @@ export default function Header({ dict, lang }: HeaderProps) {
             <Search className="size-4.5" />
           </button>
           <LanguageSwitcher currentLang={lang} label={dict.header.language} />
+          {/* Static link (no cookie read) so pages stay prerendered; /account
+              redirects to sign-in when needed. */}
+          <Link
+            href={`/${lang}/account`}
+            aria-label={dict.header.account}
+            title={dict.header.account}
+            className="hidden size-9 place-items-center rounded-full text-brand-100/80 transition hover:bg-white/5 hover:text-white sm:grid"
+          >
+            <User className="size-4.5" />
+          </Link>
           <WechatModal
             buttonText={dict.header.contact}
             labels={dict.wechat}
@@ -88,6 +98,7 @@ export default function Header({ dict, lang }: HeaderProps) {
               open: dict.header.openMenu,
               close: dict.header.closeMenu,
               contact: dict.header.contact,
+              account: dict.header.account,
             }}
             wechat={dict.wechat}
             phone={dict.footer.address.phone}
