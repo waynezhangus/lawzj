@@ -90,6 +90,7 @@ export default function ProfileForm({
             <TextInput
               label={labels.nameZh}
               name="nameZh"
+              lang="zh-CN"
               defaultValue={initial.nameZh}
               maxLength={50}
               required
@@ -108,6 +109,7 @@ export default function ProfileForm({
             <TextInput
               label={labels.titleZh}
               name="titleZh"
+              lang="zh-CN"
               defaultValue={initial.titleZh}
               maxLength={100}
               required
@@ -124,6 +126,7 @@ export default function ProfileForm({
             <TextArea
               label={labels.practiceAreasZh}
               name="practiceAreasZh"
+              lang="zh-CN"
               defaultValue={initial.practiceAreasZh}
               rows={2}
               hint={labels.practiceAreasHint}
@@ -171,6 +174,7 @@ export default function ProfileForm({
                 <TextArea
                   label={labels.chinese}
                   name={`${field}Zh`}
+                  lang="zh-CN"
                   defaultValue={initial[`${field}Zh`]}
                   rows={5}
                   maxLength={5000}

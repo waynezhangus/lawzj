@@ -277,6 +277,7 @@
     "title": "专业团队",
     "description": "律师与财务、税务专业人士协同工作，为客户提供法律、财务、税务一体化服务。",
     "empty": "团队介绍正在完善中，敬请期待。",
+    "contentNote": "",
     "back": "返回专业团队",
     "viewProfile": "查看详情",
     "practiceAreas": "专业领域",
@@ -287,6 +288,174 @@
       "education": "教育经历",
       "honors": "荣誉与评价",
       "highlights": "代表业绩"
+    }
+  },
+  "pages": {
+    "overview": "概览",
+    "underConstruction": {
+      "label": "COMING SOON",
+      "title": "页面建设中",
+      "description": "这部分内容正在整理与完善中，很快就会与您见面。如需了解相关信息，欢迎通过微信或电话直接联系我们。",
+      "home": "返回首页",
+      "wechat": "微信咨询",
+      "call": "致电大连办公室"
+    },
+    "about": {
+      "label": "WHO WE ARE",
+      "description": "卓建（大连）律师事务所系广东卓建律师事务所分支机构，以“法律 + 财务 + 税务”一体化服务模式，为企业与个人提供专业、勤勉、高效的综合法律服务。",
+      "exploreLabel": "EXPLORE",
+      "exploreTitle": "进一步了解卓建",
+      "cards": {
+        "headquarters": "成立于2007年，总部位于深圳CBD，在全国及海外设有分支机构。",
+        "dalian": "立足大连、服务东北，坚持“不求最大，但求最精”的发展理念。",
+        "locations": "大连办公室的地址与联系方式，以及卓建的全国办公网络。",
+        "clients": "我们服务的客户，以及卓建获得的认可。",
+        "qualifications": "破产管理人、专利代理、商标代理等专业资质。"
+      }
+    },
+    "headquarters": {
+      "label": "HEADQUARTERS",
+      "description": "广东卓建律师事务所，总部位于深圳CBD，是大连分所背后的全国资源与专业支持。",
+      "introLabel": "GUANGDONG ZHUOJIAN LAW FIRM",
+      "introTitle": "立足深圳，布局全国",
+      "paragraphs": [
+        "卓建律师事务所成立于2007年，总部位于深圳CBD。经过多年发展，已在全国及海外设立多家分支机构，并持续推进国际化发展。",
+        "依托全国网络与专业资源，总所与各分支机构协同办理跨区域案件与项目，为各地客户提供高效、专业的法律服务。"
+      ],
+      "qualificationsTitle": "总所资质",
+      "qualifications": ["省一级破产管理人资质", "专利代理资质", "商标代理资质"],
+      "website": "访问总所官网"
+    },
+    "dalian": {
+      "label": "DALIAN OFFICE",
+      "description": "立足大连、服务东北，以“法律 + 财务 + 税务”一体化服务模式，为客户提供专业、勤勉、高效的综合法律服务。",
+      "introTitle": "依托总所资源，深耕本地服务",
+      "paragraphs": [
+        "卓建（大连）律师事务所系广东卓建律师事务所分支机构，依托总所全国布局与专业资源，构建本地化高水平法律服务团队。",
+        "大连分所坚持“不求最大，但求最精”的发展理念，突出“法律 + 财务 + 税务”一体化服务模式，致力于打造东北地区具有创新力的律师事务所。",
+        "分所位于大连市甘井子区火炬路创业大厦，办公面积逾400平方米。"
+      ],
+      "teamLabel": "OUR TEAM",
+      "teamTitle": "复合型专业团队",
+      "teamDescription": "律师团队具备注册会计师、证券、基金等多重专业背景，兼顾法律与商业视角。",
+      "viewTeam": "认识我们的团队"
+    },
+    "locations": {
+      "label": "LOCATIONS",
+      "description": "卓建在全国及海外设有25家分支机构。大连分所依托这一网络，协同办理跨区域案件与项目。",
+      "dalianLabel": "大连办公室",
+      "hqLabel": "深圳总部",
+      "hqCity": "深圳",
+      "hqCityAlt": "SHENZHEN",
+      "hqDescription": "广东卓建律师事务所总部位于深圳CBD。",
+      "networkLabel": "全国及海外网络",
+      "networkCount": "25",
+      "networkUnit": "家分支机构",
+      "networkDescription": "分支机构遍布全国及海外。完整的办公网络名录正在整理中，详情可访问总所官网。",
+      "website": "访问总所官网"
+    },
+    "clients": {
+      "label": "CLIENTS & HONORS",
+      "message": "客户案例与所获荣誉正在整理中，敬请期待。如需了解我们在相关领域的经验，欢迎直接联系我们。"
+    },
+    "qualifications": {
+      "label": "QUALIFICATIONS",
+      "description": "多项权威资质与行业认可，为客户提供稳定、可靠、专业的法律服务保障。",
+      "firmLabel": "FIRM",
+      "firmTitle": "机构资质与荣誉",
+      "teamLabel": "TEAM",
+      "teamTitle": "团队专业资格",
+      "teamDescription": "除律师执业资格外，团队成员还具备注册会计师、证券、基金等专业资格，兼顾法律与商业视角。"
+    },
+    "expertise": {
+      "label": "EXPERTISE",
+      "description": "以“法律 + 财务 + 税务”一体化模式，覆盖企业经营全周期与个人法律需求。",
+      "exploreLabel": "EXPLORE",
+      "exploreTitle": "我们如何为您服务",
+      "cards": {
+        "practices": "十大核心业务领域，涵盖资本市场、诉讼仲裁、破产重整、知识产权等。",
+        "sectors": "我们重点服务的行业领域。",
+        "services": "法律、财务、税务协同的一体化综合服务，以及常年顾问、专项服务等服务方式。"
+      }
+    },
+    "practices": {
+      "label": "PRACTICE AREAS",
+      "description": "覆盖企业经营全周期与个人法律需求，提供诉讼、仲裁、常年法律顾问及专项法律服务。",
+      "items": [
+        {
+          "name": "证券与资本市场",
+          "description": "为企业改制上市、再融资及债券发行提供法律服务，协助完善信息披露与持续合规。"
+        },
+        {
+          "name": "私募基金与股权投资",
+          "description": "覆盖基金设立与备案、募集、投资及退出的全流程法律服务，以及投资项目的尽职调查与交易文件。"
+        },
+        {
+          "name": "并购重组与融资担保",
+          "description": "交易结构设计、尽职调查与交易文件谈判，以及各类融资与担保安排的法律服务。"
+        },
+        {
+          "name": "诉讼与仲裁",
+          "description": "代理商事、合同、公司、金融等各类纠纷的诉讼与仲裁，并制定财产保全与执行策略。"
+        },
+        {
+          "name": "破产清算与重整",
+          "description": "担任破产管理人，并为债权人、债务人及投资人提供破产清算、重整与和解的全流程法律服务。"
+        },
+        {
+          "name": "企业风险管理",
+          "description": "搭建合规与风控体系，开展合同管理与内部制度审查，把风险化解在纠纷发生之前。"
+        },
+        {
+          "name": "知识产权",
+          "description": "专利、商标的申请与代理，以及知识产权许可、转让和侵权纠纷的处理。"
+        },
+        {
+          "name": "劳动人事",
+          "description": "劳动合同与用工制度设计、员工股权激励，以及劳动争议的调解、仲裁与诉讼。"
+        },
+        {
+          "name": "涉外法律事务",
+          "description": "为外商投资、境外投资及国际贸易提供法律服务，协助处理跨境交易与涉外纠纷。"
+        },
+        {
+          "name": "婚姻家事与财富传承",
+          "description": "婚姻财产约定、离婚纠纷、遗嘱与继承，以及家族信托等财富传承安排。"
+        }
+      ]
+    },
+    "sectors": {
+      "label": "SECTORS",
+      "message": "行业领域介绍正在完善中，敬请期待。如需了解我们在特定行业的服务经验，欢迎直接联系我们。"
+    },
+    "services": {
+      "label": "SERVICES",
+      "description": "让律师与财务、税务专业人士在同一项目中协同工作，为客户提供可执行、可落地的完整方案。",
+      "formatsLabel": "HOW WE WORK",
+      "formatsTitle": "服务方式",
+      "formatsDescription": "根据客户需求，灵活提供持续性或项目制的法律服务。",
+      "formats": [
+        {
+          "title": "常年法律顾问",
+          "description": "为企业日常经营提供持续的法律支持，包括合同审查、制度建设与日常法律咨询。"
+        },
+        {
+          "title": "专项法律服务",
+          "description": "针对并购、融资、重组、合规审查等特定项目，组建专项团队提供服务。"
+        },
+        {
+          "title": "诉讼与仲裁",
+          "description": "代理各类民商事纠纷的诉讼与仲裁，从证据梳理到裁判执行全程跟进。"
+        }
+      ]
+    },
+    "news": {
+      "label": "NEWS & INSIGHTS",
+      "message": "新闻与洞察栏目即将上线。在此之前，欢迎关注卓建大连微信公众号，获取最新法律资讯。"
+    },
+    "careers": {
+      "label": "CAREERS",
+      "message": "招聘信息即将发布。如果您有意加入卓建大连，欢迎致电大连办公室，或通过微信与我们联系。"
     }
   },
   "auth": {
@@ -371,7 +540,7 @@
     "choosePhoto": "选择照片",
     "basics": "基本信息",
     "details": "详细介绍",
-    "detailsHint": "英文内容选填；留空时，英文页面会显示中文内容。",
+    "detailsHint": "英文内容选填；留空时，英文页面会显示中文内容。日文、韩文页面始终显示中文内容。",
     "chinese": "中文",
     "english": "English",
     "nameZh": "姓名",

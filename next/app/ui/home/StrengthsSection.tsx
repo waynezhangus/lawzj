@@ -129,7 +129,7 @@ export default function StrengthsSection({
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-7" data-reveal>
             <p className="eyebrow text-brand-300">{strengths.label}</p>
-            <h2 className="heading mt-4 text-4xl max-sm:zh:text-3xl sm:text-5xl lg:text-6xl">
+            <h2 className="heading mt-4 text-4xl max-sm:cjk:text-3xl sm:text-5xl lg:text-6xl">
               {strengths.title}
             </h2>
           </div>

@@ -21,5 +21,5 @@ export function isUniqueViolation(error: unknown) {
 
 /** Only same-site paths, so ?next= can't send people to another website. */
 export function safeReturnPath(value: string, lang: Locale) {
-  return /^\/(zh|en)(\/[\w\-/]*)?$/.test(value) ? value : `/${lang}/account`;
+  return /^\/(zh|en|ja|ko)(\/[\w\-/]*)?$/.test(value) ? value : `/${lang}/account`;
 }

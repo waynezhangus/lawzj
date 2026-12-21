@@ -281,6 +281,7 @@
     "title": "Professionals",
     "description": "Our lawyers work alongside finance and tax professionals to deliver integrated legal, financial and tax services.",
     "empty": "Profiles are on their way. Please check back soon.",
+    "contentNote": "",
     "back": "All professionals",
     "viewProfile": "View profile",
     "practiceAreas": "Practice areas",
@@ -291,6 +292,178 @@
       "education": "Education",
       "honors": "Honors & recognition",
       "highlights": "Representative matters"
+    }
+  },
+  "pages": {
+    "overview": "Overview",
+    "underConstruction": {
+      "label": "COMING SOON",
+      "title": "This page is under construction",
+      "description": "We're still putting this section together, and it will be ready soon. In the meantime, reach us on WeChat or by phone for anything you need.",
+      "home": "Back to home",
+      "wechat": "Chat on WeChat",
+      "call": "Call the Dalian office"
+    },
+    "about": {
+      "label": "WHO WE ARE",
+      "description": "ZhuoJian (Dalian) Law Firm is a branch of Guangdong ZhuoJian Law Firm. Through an integrated legal, financial and tax model, we give businesses and individuals professional, diligent and efficient legal services.",
+      "exploreLabel": "EXPLORE",
+      "exploreTitle": "Learn more about ZhuoJian",
+      "cards": {
+        "headquarters": "Founded in 2007 and headquartered in the Shenzhen CBD, with branches across China and overseas.",
+        "dalian": "Rooted in Dalian and serving Northeast China, guided by 'not the largest, but the finest'.",
+        "locations": "How to find and reach our Dalian office, and ZhuoJian's national network.",
+        "clients": "The clients we serve and the recognition ZhuoJian has received.",
+        "qualifications": "Bankruptcy administrator, patent agency, trademark agency and other qualifications."
+      }
+    },
+    "headquarters": {
+      "label": "HEADQUARTERS",
+      "description": "Guangdong ZhuoJian Law Firm, headquartered in the Shenzhen CBD, provides the national resources and expertise behind our Dalian office.",
+      "introLabel": "GUANGDONG ZHUOJIAN LAW FIRM",
+      "introTitle": "Based in Shenzhen, present nationwide",
+      "paragraphs": [
+        "ZhuoJian Law Firm was founded in 2007 and is headquartered in the Shenzhen CBD. It has since opened branches across China and overseas, and continues to grow internationally.",
+        "With a national network and shared professional resources, the headquarters and its branches work together on cross-regional cases and projects, giving clients efficient, professional service wherever they are."
+      ],
+      "qualificationsTitle": "Headquarters qualifications",
+      "qualifications": [
+        "Provincial Level 1 Bankruptcy Administrator",
+        "Patent Agency Qualification",
+        "Trademark Agency Qualification"
+      ],
+      "website": "Visit the headquarters website"
+    },
+    "dalian": {
+      "label": "DALIAN OFFICE",
+      "description": "Rooted in Dalian and serving Northeast China, we combine legal, financial and tax expertise to deliver professional, diligent and efficient legal services.",
+      "introTitle": "National resources, local focus",
+      "paragraphs": [
+        "ZhuoJian (Dalian) Law Firm is a branch of Guangdong ZhuoJian Law Firm. Drawing on the headquarters' national network and professional resources, we have built a high-calibre local legal team.",
+        "The Dalian office follows the philosophy of 'not the largest, but the finest'. With its integrated 'Legal + Financial + Tax' service model, it aims to be one of the most innovative law firms in Northeast China.",
+        "The office is in Chuangye Mansion on Huoju Road, Ganjingzi District, with more than 400 m² of space."
+      ],
+      "teamLabel": "OUR TEAM",
+      "teamTitle": "A multidisciplinary team",
+      "teamDescription": "Our lawyers also hold CPA, securities and fund qualifications, so they look at every matter from both a legal and a commercial angle.",
+      "viewTeam": "Meet our professionals"
+    },
+    "locations": {
+      "label": "LOCATIONS",
+      "description": "ZhuoJian has 25 branches in China and overseas. The Dalian office draws on this network to handle cross-regional cases and projects.",
+      "dalianLabel": "Dalian Office",
+      "hqLabel": "Shenzhen Headquarters",
+      "hqCity": "Shenzhen",
+      "hqCityAlt": "深圳",
+      "hqDescription": "Guangdong ZhuoJian Law Firm is headquartered in the Shenzhen CBD.",
+      "networkLabel": "National & overseas network",
+      "networkCount": "25",
+      "networkUnit": "branches",
+      "networkDescription": "Offices across China and overseas. We are still compiling the full directory; for details, visit the headquarters website.",
+      "website": "Visit the headquarters website"
+    },
+    "clients": {
+      "label": "CLIENTS & HONORS",
+      "message": "We're putting together our client stories and honors. If you'd like to know about our experience in a particular area, please get in touch."
+    },
+    "qualifications": {
+      "label": "QUALIFICATIONS",
+      "description": "Authoritative qualifications and industry recognition that give clients stable, reliable and professional legal service.",
+      "firmLabel": "FIRM",
+      "firmTitle": "Firm qualifications & honors",
+      "teamLabel": "TEAM",
+      "teamTitle": "Team credentials",
+      "teamDescription": "Beyond their licences to practise law, our team members hold CPA, securities and fund qualifications, bringing a commercial perspective to legal work."
+    },
+    "expertise": {
+      "label": "EXPERTISE",
+      "description": "An integrated legal, financial and tax approach covering every stage of a business and the legal needs of individuals.",
+      "exploreLabel": "EXPLORE",
+      "exploreTitle": "How we can help",
+      "cards": {
+        "practices": "Ten core practice areas, including capital markets, litigation and arbitration, bankruptcy and intellectual property.",
+        "sectors": "The industries we focus on.",
+        "services": "Integrated legal, financial and tax services, and the ways we work with clients, from retained counsel to dedicated projects."
+      }
+    },
+    "practices": {
+      "label": "PRACTICE AREAS",
+      "description": "Covering the full lifecycle of a business and the legal needs of individuals, through litigation, arbitration, retained counsel and dedicated legal projects.",
+      "items": [
+        {
+          "name": "Securities & Capital Markets",
+          "description": "Restructuring for listing, IPOs, follow-on financing and bond issues, with support on disclosure and ongoing compliance."
+        },
+        {
+          "name": "Private Equity & Investment",
+          "description": "Fund formation and registration, fundraising, investment and exit, plus due diligence and transaction documents for portfolio deals."
+        },
+        {
+          "name": "M&A and Financing Guarantees",
+          "description": "Deal structuring, due diligence and negotiation of transaction documents, and legal work on financing and security arrangements."
+        },
+        {
+          "name": "Litigation & Arbitration",
+          "description": "Representation in commercial, contract, corporate and financial disputes before courts and arbitral tribunals, including asset preservation and enforcement strategy."
+        },
+        {
+          "name": "Bankruptcy Liquidation & Reorganization",
+          "description": "Acting as bankruptcy administrator, and advising creditors, debtors and investors through liquidation, reorganization and settlement."
+        },
+        {
+          "name": "Enterprise Risk Management",
+          "description": "Compliance and risk-control frameworks, contract management and reviews of internal policies, resolving risks before they become disputes."
+        },
+        {
+          "name": "Intellectual Property",
+          "description": "Patent and trademark filing and prosecution, IP licensing and transfers, and infringement disputes."
+        },
+        {
+          "name": "Labor & Human Resources",
+          "description": "Employment contracts and workplace policies, employee equity incentives, and mediation, arbitration and litigation of labor disputes."
+        },
+        {
+          "name": "Foreign Legal Affairs",
+          "description": "Inbound and outbound investment and international trade, cross-border transactions and foreign-related disputes."
+        },
+        {
+          "name": "Marriage, Family & Wealth Inheritance",
+          "description": "Marital property agreements, divorce, wills and inheritance, and succession structures such as family trusts."
+        }
+      ]
+    },
+    "sectors": {
+      "label": "SECTORS",
+      "message": "Our industry pages are on their way. If you'd like to know about our experience in a particular industry, please get in touch."
+    },
+    "services": {
+      "label": "SERVICES",
+      "description": "Our lawyers work with finance and tax professionals on the same matter to give clients one complete plan they can act on.",
+      "formatsLabel": "HOW WE WORK",
+      "formatsTitle": "Ways to work with us",
+      "formatsDescription": "Ongoing or project-based legal services, depending on what you need.",
+      "formats": [
+        {
+          "title": "Retained counsel",
+          "description": "Ongoing legal support for day-to-day operations, including contract review, internal policies and everyday legal questions."
+        },
+        {
+          "title": "Dedicated projects",
+          "description": "A dedicated team for a specific project, such as an acquisition, a financing, a restructuring or a compliance review."
+        },
+        {
+          "title": "Litigation & arbitration",
+          "description": "Representation in civil and commercial disputes before courts and arbitral tribunals, from building the evidence to enforcing the outcome."
+        }
+      ]
+    },
+    "news": {
+      "label": "NEWS & INSIGHTS",
+      "message": "News & Insights is launching soon. Until then, follow ZhuoJian Dalian on WeChat for our latest legal updates."
+    },
+    "careers": {
+      "label": "CAREERS",
+      "message": "Job openings will be posted here soon. If you'd like to join ZhuoJian Dalian, call our Dalian office or reach us on WeChat."
     }
   },
   "auth": {
@@ -375,7 +548,7 @@
     "choosePhoto": "Choose photo",
     "basics": "Basics",
     "details": "Details",
-    "detailsHint": "English is optional; where it is empty, the English page shows the Chinese text.",
+    "detailsHint": "English is optional; where it is empty, the English page shows the Chinese text. The Japanese and Korean pages always show the Chinese.",
     "chinese": "中文",
     "english": "English",
     "nameZh": "Name (Chinese)",

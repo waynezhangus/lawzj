@@ -8,7 +8,7 @@ export default function PracticeSection({ practice }: { practice: Home['practice
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32" data-reveal>
             <p className="eyebrow text-brand-700">{practice.label}</p>
-            <h2 className="heading mt-4 text-4xl text-brand-950 max-sm:zh:text-3xl sm:text-5xl">
+            <h2 className="heading mt-4 text-4xl text-brand-950 max-sm:cjk:text-3xl sm:text-5xl">
               {practice.title}
             </h2>
             <p className="mt-6 text-base leading-8 text-slate-600">{practice.description}</p>

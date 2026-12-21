@@ -28,7 +28,7 @@ export default function CredentialsSection({
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5" data-reveal>
             <p className="eyebrow text-brand-700">{qualifications.label}</p>
-            <h2 className="heading mt-4 text-4xl text-brand-950 max-sm:zh:text-3xl sm:text-5xl">
+            <h2 className="heading mt-4 text-4xl text-brand-950 max-sm:cjk:text-3xl sm:text-5xl">
               {qualifications.title}
             </h2>
             <p className="mt-6 text-base leading-8 text-slate-600">{qualifications.description}</p>
@@ -53,7 +53,7 @@ export default function CredentialsSection({
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16" data-reveal>
             <div className="lg:col-span-7">
               <p className="eyebrow text-brand-700">{capabilities.label}</p>
-              <h2 className="heading mt-4 text-4xl text-brand-950 max-sm:zh:text-3xl sm:text-5xl">
+              <h2 className="heading mt-4 text-4xl text-brand-950 max-sm:cjk:text-3xl sm:text-5xl">
                 {capabilities.title}
               </h2>
             </div>
@@ -78,7 +78,7 @@ export default function CredentialsSection({
                       </span>
                       <Icon className="size-6 text-brand-400 transition duration-500 group-hover:text-brand-700" />
                     </div>
-                    <h3 className="heading mt-auto pt-10 text-2xl text-brand-950 zh:text-xl">
+                    <h3 className="heading mt-auto pt-10 text-2xl text-brand-950 cjk:text-xl">
                       {item}
                     </h3>
                   </div>

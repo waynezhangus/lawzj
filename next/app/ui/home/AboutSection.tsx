@@ -40,7 +40,7 @@ function Waves() {
   );
 }
 
-function DalianCard({ dalian }: { dalian: About['dalian'] }) {
+export function DalianCard({ dalian }: { dalian: About['dalian'] }) {
   return (
     <div
       data-pause-offscreen
@@ -81,6 +81,53 @@ function DalianCard({ dalian }: { dalian: About['dalian'] }) {
   );
 }
 
+/** Development philosophy beside the three service commitments. */
+export function PhilosophyPanel({ about }: { about: About }) {
+  return (
+    <div className="overflow-hidden rounded-[2.5rem] bg-brand-50 ring-1 ring-brand-100">
+      <div className="grid lg:grid-cols-12">
+        <div className="relative overflow-hidden border-b border-brand-100 p-8 sm:p-12 lg:col-span-5 lg:border-b-0 lg:border-r">
+          <span
+            aria-hidden="true"
+            className="heading pointer-events-none absolute right-6 top-2 text-[10rem] leading-none text-brand-200/80"
+          >
+            “
+          </span>
+          <p className="eyebrow relative text-brand-700">{about.philosophy.label}</p>
+          <blockquote className="heading relative mt-6 text-4xl leading-tight text-brand-950 sm:text-5xl">
+            {about.philosophy.quote}
+          </blockquote>
+          <p className="relative mt-3 font-mono text-xs uppercase tracking-[0.18em] text-brand-500">
+            {about.philosophy.alt}
+          </p>
+          <p className="relative mt-8 leading-8 text-slate-600">{about.philosophy.description}</p>
+        </div>
+
+        <div className="p-8 sm:p-12 lg:col-span-7">
+          <p className="eyebrow text-brand-700">{about.promise.title}</p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+            {about.promise.items.map(item => (
+              <li
+                key={item.char}
+                className="group relative isolate min-h-56 overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-brand-100 transition duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/10"
+              >
+                <span
+                  aria-hidden="true"
+                  className="heading pointer-events-none absolute -bottom-8 right-1 -z-10 text-[7rem] leading-none text-brand-100 transition duration-500 group-hover:-translate-y-1 group-hover:text-brand-200"
+                >
+                  {item.char}
+                </span>
+                <p className="heading text-2xl text-brand-950">{item.label}</p>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function AboutSection({ about }: { about: About }) {
   return (
     <section id="about" className="scroll-mt-16 bg-white py-24 sm:py-32">
@@ -89,7 +136,7 @@ export default function AboutSection({ about }: { about: About }) {
           <div className="lg:col-span-7">
             <div data-reveal>
               <p className="eyebrow text-brand-700">{about.label}</p>
-              <h2 className="heading mt-4 text-4xl text-brand-950 max-sm:zh:text-3xl sm:text-5xl lg:text-6xl">
+              <h2 className="heading mt-4 text-4xl text-brand-950 max-sm:cjk:text-3xl sm:text-5xl lg:text-6xl">
                 {about.title}
               </h2>
             </div>
@@ -108,51 +155,8 @@ export default function AboutSection({ about }: { about: About }) {
         </div>
 
         {/* Philosophy & commitments */}
-        <div
-          className="mt-20 overflow-hidden rounded-[2.5rem] bg-brand-50 ring-1 ring-brand-100 sm:mt-24"
-          data-reveal
-        >
-          <div className="grid lg:grid-cols-12">
-            <div className="relative overflow-hidden border-b border-brand-100 p-8 sm:p-12 lg:col-span-5 lg:border-b-0 lg:border-r">
-              <span
-                aria-hidden="true"
-                className="heading pointer-events-none absolute right-6 top-2 text-[10rem] leading-none text-brand-200/80"
-              >
-                “
-              </span>
-              <p className="eyebrow relative text-brand-700">{about.philosophy.label}</p>
-              <blockquote className="heading relative mt-6 text-4xl leading-tight text-brand-950 sm:text-5xl">
-                {about.philosophy.quote}
-              </blockquote>
-              <p className="relative mt-3 font-mono text-xs uppercase tracking-[0.18em] text-brand-500">
-                {about.philosophy.alt}
-              </p>
-              <p className="relative mt-8 leading-8 text-slate-600">
-                {about.philosophy.description}
-              </p>
-            </div>
-
-            <div className="p-8 sm:p-12 lg:col-span-7">
-              <p className="eyebrow text-brand-700">{about.promise.title}</p>
-              <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-                {about.promise.items.map(item => (
-                  <li
-                    key={item.char}
-                    className="group relative isolate min-h-56 overflow-hidden rounded-3xl bg-white p-6 ring-1 ring-brand-100 transition duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/10"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="heading pointer-events-none absolute -bottom-8 right-1 -z-10 text-[7rem] leading-none text-brand-100 transition duration-500 group-hover:-translate-y-1 group-hover:text-brand-200"
-                    >
-                      {item.char}
-                    </span>
-                    <p className="heading text-2xl text-brand-950">{item.label}</p>
-                    <p className="mt-3 text-sm leading-7 text-slate-600">{item.desc}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        <div className="mt-20 sm:mt-24" data-reveal>
+          <PhilosophyPanel about={about} />
         </div>
       </div>
     </section>

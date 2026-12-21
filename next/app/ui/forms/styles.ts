@@ -1,7 +1,10 @@
 /** Shared Tailwind classes for the account, admin and sign-in forms. */
 
+// font-sans on inputs (not just inherited): a field marked lang="zh-CN" then
+// gets Chinese glyphs on the Japanese and Korean pages.
+
 export const inputClass =
-  'block w-full rounded-xl border border-brand-200 bg-white px-4 py-2.5 text-[15px] text-brand-950 shadow-xs transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus-visible:outline-none aria-invalid:border-red-400 aria-invalid:focus:ring-red-100';
+  'block w-full rounded-xl border border-brand-200 bg-white px-4 py-2.5 font-sans text-[15px] text-brand-950 shadow-xs transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus-visible:outline-none aria-invalid:border-red-400 aria-invalid:focus:ring-red-100';
 
 export const labelClass = 'block text-sm font-medium text-brand-950';
 

@@ -43,7 +43,10 @@ export default function Footer({ dict, lang }: FooterProps) {
             <Link href={`/${lang}`} className="inline-flex items-center gap-3">
               <BrandMark className="size-10" />
               <span>
-                <span className="block text-base font-semibold tracking-wide text-white">
+                <span
+                  lang="zh-CN"
+                  className="block font-sans text-base font-semibold tracking-wide text-white"
+                >
                   {dict.header.logoTitle}
                 </span>
                 <span className="block text-[10px] uppercase tracking-[0.18em] text-brand-300/70">

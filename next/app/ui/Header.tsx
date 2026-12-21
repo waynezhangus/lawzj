@@ -14,7 +14,7 @@ interface HeaderProps {
 }
 
 const navLink =
-  'relative py-1 transition hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-brand-300 after:transition-transform after:duration-300 hover:after:scale-x-100';
+  'relative whitespace-nowrap py-1 transition hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-brand-300 after:transition-transform after:duration-300 hover:after:scale-x-100';
 
 export default function Header({ dict, lang }: HeaderProps) {
   const items = getNavItems(lang, dict.header.nav);
@@ -26,7 +26,11 @@ export default function Header({ dict, lang }: HeaderProps) {
         <Link href={`/${lang}`} className="group flex min-w-0 items-center gap-3">
           <BrandMark className="size-9 shrink-0 transition-transform duration-700 ease-out group-hover:rotate-90" />
           <span className="flex min-w-0 flex-col">
-            <span className="truncate text-[15px] font-semibold text-white sm:text-base sm:tracking-wide">
+            {/* The registered Chinese name, in every language. */}
+            <span
+              lang="zh-CN"
+              className="truncate font-sans text-[15px] font-semibold text-white sm:text-base sm:tracking-wide"
+            >
               {dict.header.logoTitle}
             </span>
             <span className="truncate text-[10px] uppercase tracking-[0.08em] text-brand-300/80 sm:tracking-[0.18em]">
@@ -36,7 +40,7 @@ export default function Header({ dict, lang }: HeaderProps) {
         </Link>
 
         {/* Desktop navigation */}
-        <nav className="hidden h-full items-center gap-8 text-sm text-brand-100/80 lg:flex">
+        <nav className="hidden h-full items-center gap-6 text-sm text-brand-100/80 lg:flex xl:gap-8">
           {items.map(item =>
             item.children ? (
               <div key={item.href} className="group relative flex h-full items-center">

@@ -1,7 +1,10 @@
 @import 'tailwindcss';
 
-/* Language-aware variants that follow <html lang>: `zh:text-xl`, `en:italic`. */
-@custom-variant zh (&:lang(zh));
+/*
+ * Language-aware variants that follow <html lang> (or a nearer lang attribute):
+ * `cjk:text-xl` for Chinese, Japanese and Korean, `en:italic` for English.
+ */
+@custom-variant cjk (&:is(:lang(zh), :lang(ja), :lang(ko)));
 @custom-variant en (&:lang(en));
 
 /*
@@ -25,18 +28,57 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* next/font defines these variables on <html>; CJK falls back to the system fonts below. */
+/*
+ * next/font defines the --font-geist-* variables on <html>. CJK characters fall
+ * through to --font-cjk-sans, which depends on the language (see below).
+ * `inline` makes font-sans resolve that variable on the element it is used on.
+ */
 @theme inline {
-  --font-sans:
-    var(--font-geist-sans), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
-    'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), var(--font-cjk-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-display:
-    var(--font-instrument-serif), var(--font-noto-serif-sc), 'Songti SC', STSong,
-    'Noto Serif CJK SC', serif;
 }
 
 @layer base {
+  /*
+   * CJK fonts by language, so Japanese and Korean get their own glyph forms.
+   * Declared on every element, not only <html>, so that a nested lang
+   * attribute (the Chinese firm name, or Chinese lawyer profiles on Japanese
+   * and Korean pages) switches fonts wherever `font-sans` or `heading` applies.
+   * Japanese and Korean use the system's fonts: self-hosting them like Noto
+   * Serif SC would triple the size of this stylesheet on every page.
+   */
+  :root,
+  :lang(zh) {
+    --font-cjk-sans:
+      'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC',
+      'Source Han Sans SC';
+    --font-cjk-serif: var(--font-noto-serif-sc), 'Songti SC', STSong, 'Noto Serif CJK SC';
+  }
+
+  :lang(ja) {
+    --font-cjk-sans:
+      'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', Meiryo, 'Noto Sans JP',
+      'Noto Sans CJK JP';
+    /* Noto Serif SC last: it has kana, but Chinese glyph forms. */
+    --font-cjk-serif:
+      'Hiragino Mincho ProN', 'Yu Mincho', YuMincho, 'Noto Serif JP', 'Noto Serif CJK JP',
+      var(--font-noto-serif-sc);
+  }
+
+  :lang(ko) {
+    --font-cjk-sans: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR';
+    --font-cjk-serif:
+      AppleMyungjo, 'Nanum Myeongjo', NanumMyeongjo, Batang, 'Noto Serif KR', 'Noto Serif CJK KR';
+    /* Korean wraps at spaces, not between any two syllables. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* Chinese and Japanese inside a Korean page have no spaces: wrap as usual. */
+  :lang(ko) :is(:lang(zh), :lang(ja)) {
+    word-break: normal;
+  }
+
   html {
     color-scheme: light;
     scrollbar-gutter: stable;
@@ -64,20 +106,31 @@
 /* ---------- Typography ---------- */
 
 /*
- * Display face: Instrument Serif for Latin, Noto Serif SC for Chinese.
- * Instrument Serif ships a single weight, so synthesis is off to keep Latin
- * glyphs crisp while Chinese headings use a heavier weight.
+ * Display face: Instrument Serif for Latin, then the CJK serif for the
+ * language (Noto Serif SC for Chinese). Instrument Serif ships a single
+ * weight, so synthesis is off to keep Latin glyphs crisp while CJK headings
+ * use a heavier weight. The CJK variable is read here, on the heading, so a
+ * lang attribute on or above it picks the right font.
  */
 @utility heading {
-  font-family: var(--font-display);
+  font-family: var(--font-instrument-serif), var(--font-cjk-serif), serif;
   font-weight: 400;
   font-synthesis: none;
   letter-spacing: -0.01em;
   text-wrap: balance;
 
-  &:lang(zh) {
+  &:is(:lang(zh), :lang(ja)) {
     font-weight: 600;
     letter-spacing: 0.02em;
+  }
+
+  /* Wrap Japanese headings between phrases, not mid-word (Chromium; others ignore it). */
+  &:lang(ja) {
+    word-break: auto-phrase;
+  }
+
+  &:lang(ko) {
+    font-weight: 600;
   }
 }
 

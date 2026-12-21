@@ -54,7 +54,7 @@ export default function ContactSection({ contact, address, wechat }: ContactSect
       <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-8">
         <div className="lg:col-span-7" data-reveal>
           <p className="eyebrow text-brand-300">{contact.label}</p>
-          <h2 className="heading mt-5 text-4xl max-sm:zh:text-3xl sm:text-5xl lg:text-6xl">
+          <h2 className="heading mt-5 text-4xl max-sm:cjk:text-3xl sm:text-5xl lg:text-6xl">
             {contact.title}
           </h2>
           <p className="mt-6 max-w-xl text-base leading-8 text-brand-100/80 sm:text-lg">

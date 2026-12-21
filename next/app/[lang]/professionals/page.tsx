@@ -6,7 +6,7 @@ import { getDictionary, hasLocale } from '@/app/dictionaries/dictionaries';
 import { photoUrl } from '@/app/lib/photo-url';
 import { listPublishedProfiles } from '@/app/lib/profiles';
 import { ArrowRight } from '@/app/ui/icons';
-import { pick } from '@/app/ui/professionals/pick';
+import { pick, profileNames, profileTextLang } from '@/app/ui/professionals/pick';
 
 export async function generateMetadata(
   props: PageProps<'/[lang]/professionals'>
@@ -23,6 +23,7 @@ export default async function ProfessionalsPage(props: PageProps<'/[lang]/profes
   await connection(); // read the database per request, not at build time
   const [dict, profiles] = await Promise.all([getDictionary(lang), listPublishedProfiles()]);
   const t = dict.professionals;
+  const textLang = profileTextLang(lang);
 
   return (
     <main className="bg-white text-brand-950">
@@ -37,12 +38,13 @@ export default async function ProfessionalsPage(props: PageProps<'/[lang]/profes
         />
         <div className="mx-auto max-w-7xl px-6 pb-16 pt-20 sm:pb-20 sm:pt-24 lg:px-8">
           <p className="eyebrow text-brand-300">{t.label}</p>
-          <h1 className="heading mt-5 text-4xl max-sm:zh:text-3xl sm:text-5xl lg:text-6xl">
+          <h1 className="heading mt-5 text-4xl max-sm:cjk:text-3xl sm:text-5xl lg:text-6xl">
             {t.title}
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-brand-100/80 sm:text-lg">
             {t.description}
           </p>
+          {t.contentNote && <p className="mt-4 text-sm text-brand-300">{t.contentNote}</p>}
         </div>
       </section>
 
@@ -52,12 +54,15 @@ export default async function ProfessionalsPage(props: PageProps<'/[lang]/profes
         ) : (
           <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {profiles.map(p => {
-              const name = lang === 'zh' ? p.nameZh : p.nameEn;
-              const altName = lang === 'zh' ? p.nameEn : p.nameZh;
+              const { name, altName } = profileNames(lang, p);
               const areas = pick(lang, p.practiceAreasEn, p.practiceAreasZh);
               return (
                 <li key={p.slug}>
-                  <Link href={`/${lang}/professionals/${p.slug}`} className="group block">
+                  <Link
+                    href={`/${lang}/professionals/${p.slug}`}
+                    lang={textLang}
+                    className="group block font-sans"
+                  >
                     <div className="relative aspect-4/5 overflow-hidden rounded-3xl bg-brand-100">
                       {p.photoId && (
                         // eslint-disable-next-line @next/next/no-img-element -- already resized on upload
@@ -85,7 +90,7 @@ export default async function ProfessionalsPage(props: PageProps<'/[lang]/profes
                     </div>
                     {areas.length > 0 && (
                       <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">
-                        {areas.join(lang === 'zh' ? '、' : ' · ')}
+                        {areas.join(lang === 'en' ? ' · ' : '、')}
                       </p>
                     )}
                   </Link>

@@ -3,7 +3,8 @@ import { Geist, Geist_Mono, Instrument_Serif, Noto_Serif_SC } from 'next/font/go
 import Header from '@/app/ui/Header';
 import Footer from '@/app/ui/Footer';
 import '@/app/globals.css';
-import { getDictionary, Locale } from '@/app/dictionaries/dictionaries';
+import { getDictionary, hasLocale, type Locale } from '@/app/dictionaries/dictionaries';
+import { LANGUAGES } from '@/app/ui/navigation';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -23,7 +24,8 @@ const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
 });
 
-// Display serif for Chinese headings. next/font self-hosts every unicode-range
+// Display serif for Chinese headings (Japanese and Korean pages use the
+// system's own serif, see globals.css). next/font self-hosts every unicode-range
 // slice, and browsers only fetch the slices for characters on the page.
 // One static weight keeps those slices small (the variable font is ~2x larger);
 // Chinese headings use 600 (see the `heading` utility in globals.css).
@@ -41,15 +43,15 @@ export const viewport: Viewport = {
 };
 
 export async function generateStaticParams() {
-  return [{ lang: 'zh' }, { lang: 'en' }];
+  return LANGUAGES.map(language => ({ lang: language.code }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: 'zh' | 'en' }>;
-}): Promise<Metadata> {
-  const { lang } = await params;
+/** BCP 47 tags for <html lang>; Chinese pages are Simplified Chinese. */
+const HTML_LANG: Record<Locale, string> = { zh: 'zh-CN', en: 'en', ja: 'ja', ko: 'ko' };
+
+export async function generateMetadata(props: LayoutProps<'/[lang]'>): Promise<Metadata> {
+  const { lang } = await props.params;
+  if (!hasLocale(lang)) return {};
   const dict = await getDictionary(lang);
 
   return {
@@ -63,7 +65,7 @@ export default async function RootLayout(props: LayoutProps<'/[lang]'>) {
   const dict = await getDictionary(lang as Locale);
   return (
     <html
-      lang={lang === 'zh' ? 'zh-CN' : lang}
+      lang={HTML_LANG[lang as Locale] ?? lang}
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${notoSerifSC.variable} scroll-smooth`}
       data-scroll-behavior="smooth"
     >

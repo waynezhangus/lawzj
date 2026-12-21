@@ -62,7 +62,7 @@ export default function Hero({ hero, stats, wechat }: HeroProps) {
                 </span>
 
                 <span
-                  className="anim-rise mt-3 block text-[clamp(1.4rem,5.8vw,2.6rem)] font-normal leading-tight text-brand-200/90 zh:font-medium lg:text-[clamp(1.9rem,2.9vw,2.85rem)]"
+                  className="anim-rise mt-3 block text-[clamp(1.4rem,5.8vw,2.6rem)] font-normal leading-tight text-brand-200/90 cjk:font-medium lg:text-[clamp(1.9rem,2.9vw,2.85rem)]"
                   style={delay(720)}
                 >
                   <span className="relative inline-block text-white en:italic">
@@ -85,7 +85,7 @@ export default function Hero({ hero, stats, wechat }: HeroProps) {
                       />
                     </svg>
                   </span>
-                  <span className="ml-[0.3em] zh:ml-[0.15em]">{hero.taglineRest}</span>
+                  <span className="ml-[0.3em] cjk:ml-[0.15em]">{hero.taglineRest}</span>
                 </span>
               </span>
             </h1>
