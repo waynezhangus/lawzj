@@ -6,11 +6,20 @@ import Negotiator from 'negotiator';
 const locales = ['zh', 'en', 'ja', 'ko'];
 const defaultLocale = 'zh';
 
+/** False for "*" and for malformed tags, which make `match` throw. */
+function isLanguageTag(tag: string) {
+  try {
+    return Boolean(new Intl.Locale(tag));
+  } catch {
+    return false;
+  }
+}
+
 function getLocale(request: NextRequest) {
   const acceptLanguage = request.headers.get('accept-language');
   const headers = { 'accept-language': acceptLanguage || '' };
 
-  const languages = new Negotiator({ headers }).languages();
+  const languages = new Negotiator({ headers }).languages().filter(isLanguageTag);
   return match(languages, locales, defaultLocale);
 }
 

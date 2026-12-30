@@ -61,11 +61,14 @@ export async function generateMetadata(props: LayoutProps<'/[lang]'>): Promise<M
 }
 
 export default async function RootLayout(props: LayoutProps<'/[lang]'>) {
-  const { lang } = await props.params;
-  const dict = await getDictionary(lang as Locale);
+  const params = await props.params;
+  // Paths with a dot skip proxy.ts, so `lang` can be anything (/foo.php/about).
+  // Fall back to a real language so the page gets to return its own 404.
+  const lang: Locale = hasLocale(params.lang) ? params.lang : 'zh';
+  const dict = await getDictionary(lang);
   return (
     <html
-      lang={HTML_LANG[lang as Locale] ?? lang}
+      lang={HTML_LANG[lang]}
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${notoSerifSC.variable} scroll-smooth`}
       data-scroll-behavior="smooth"
     >

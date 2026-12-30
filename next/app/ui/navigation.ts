@@ -40,6 +40,9 @@ export function getNavItems(lang: string, nav: Dictionary['header']['nav']): Nav
   ];
 }
 
+/** This site's public address, for robots.txt and the sitemap. */
+export const SITE_URL = 'https://lawdl.cn';
+
 /** The headquarters' (Guangdong ZhuoJian Law Firm's) own website. */
 export const HQ_WEBSITE = 'https://www.lawzj.cn/';
 

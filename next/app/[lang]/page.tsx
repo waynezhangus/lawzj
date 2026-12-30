@@ -10,6 +10,11 @@ import PageEffects from '@/app/ui/home/PageEffects';
 import PracticeSection from '@/app/ui/home/PracticeSection';
 import StrengthsSection from '@/app/ui/home/StrengthsSection';
 
+// Return a plain 404 for /robots.php and the like without rendering (and caching)
+// a page for each. Don't move this to the layout: it would also apply to
+// professionals/[slug] and make every profile a 404.
+export const dynamicParams = false;
+
 export default async function HomePage(props: PageProps<'/[lang]'>) {
   const { lang } = await props.params;
   if (!hasLocale(lang)) notFound();

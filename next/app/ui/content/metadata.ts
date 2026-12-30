@@ -3,7 +3,8 @@ import { getDictionary, hasLocale, type Dictionary } from '@/app/dictionaries/di
 
 /**
  * Tab title for an inner page. Placeholder ("under construction") pages are
- * kept out of search results until their content is written.
+ * kept out of search results until their content is written; when removing
+ * `placeholder` from a page, also add it to app/sitemap.ts.
  */
 export async function pageMetadata(
   lang: string,
