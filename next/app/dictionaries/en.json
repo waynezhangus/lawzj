@@ -346,7 +346,30 @@
       "teamLabel": "OUR TEAM",
       "teamTitle": "A multidisciplinary team",
       "teamDescription": "Our lawyers also hold CPA, securities and fund qualifications, so they look at every matter from both a legal and a commercial angle.",
-      "viewTeam": "Meet our professionals"
+      "viewTeam": "Meet our professionals",
+      "office": {
+        "label": "INSIDE THE OFFICE",
+        "title": "Step inside our office",
+        "description": "From the entrance hall to the workspace, this is where we work every day. You are welcome to visit and talk with us in person.",
+        "entrance": {
+          "title": "Entrance hall",
+          "text": "Behind the glass doors, the firm’s name hangs above five mythical beasts on plinths marked Tang, Song, Yuan, Ming and Qing."
+        },
+        "oathWall": {
+          "title": "The oath wall",
+          "text": "The ZhuoJian Oath is set on the wall, with a ship’s wheel standing in front of it."
+        },
+        "workspace": {
+          "title": "Workspace",
+          "text": "Open-plan desks by the windows, private offices alongside, and greenery throughout."
+        },
+        "oath": {
+          "label": "The ZhuoJian Oath",
+          "quote": "Be a good person. Do a lawyer’s duty.",
+          "alt": "做一个好人，尽律师责任。",
+          "text": "Professional, focused and devoted. With all our heart, all our strength and full responsibility. Building, sharing and succeeding together."
+        }
+      }
     },
     "locations": {
       "label": "LOCATIONS",

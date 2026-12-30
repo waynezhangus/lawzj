@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getDictionary, hasLocale } from '@/app/dictionaries/dictionaries';
+import OfficeTour from '@/app/ui/about/OfficeTour';
 import { pageMetadata } from '@/app/ui/content/metadata';
 import PageHero from '@/app/ui/content/PageHero';
 import SectionNav from '@/app/ui/content/SectionNav';
@@ -55,6 +56,8 @@ export default async function DalianPage(props: PageProps<'/[lang]/about/dalian'
           </div>
         </div>
       </section>
+
+      <OfficeTour office={t.office} lang={lang} />
 
       {/* Team */}
       <section className="relative isolate overflow-hidden bg-brand-50 py-24 sm:py-32">

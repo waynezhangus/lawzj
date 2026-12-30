@@ -338,7 +338,30 @@
       "teamLabel": "OUR TEAM",
       "teamTitle": "复合型专业团队",
       "teamDescription": "律师团队具备注册会计师、证券、基金等多重专业背景，兼顾法律与商业视角。",
-      "viewTeam": "认识我们的团队"
+      "viewTeam": "认识我们的团队",
+      "office": {
+        "label": "INSIDE THE OFFICE",
+        "title": "走进大连分所",
+        "description": "从前厅到办公区，这里是我们每天工作的地方。欢迎来访，与我们当面沟通。",
+        "entrance": {
+          "title": "前厅",
+          "text": "推开玻璃门，迎面是卓建标识与五尊瑞兽，底座上分别刻有唐、宋、元、明、清。"
+        },
+        "oathWall": {
+          "title": "誓词墙",
+          "text": "墙上是《卓建誓词》，墙前立着一座“领航舵”。"
+        },
+        "workspace": {
+          "title": "办公区",
+          "text": "开放式工位临窗而设，独立办公室分列一侧，绿植点缀其间。"
+        },
+        "oath": {
+          "label": "卓建誓词",
+          "quote": "做一个好人，尽律师责任。",
+          "alt": "Be a good person. Do a lawyer’s duty.",
+          "text": "专业、专注、专心；尽心、尽力、尽责；共建、共享、共成。"
+        }
+      }
     },
     "locations": {
       "label": "LOCATIONS",

@@ -32,10 +32,12 @@
  * next/font defines the --font-geist-* variables on <html>. CJK characters fall
  * through to --font-cjk-sans, which depends on the language (see below).
  * `inline` makes font-sans resolve that variable on the element it is used on.
+ * font-mono needs it too: without it, Windows shows CJK labels in SimSun.
  */
 @theme inline {
   --font-sans: var(--font-geist-sans), var(--font-cjk-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono:
+    var(--font-geist-mono), var(--font-cjk-sans), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -135,7 +137,7 @@
 }
 
 @utility eyebrow {
-  font-family: var(--font-mono);
+  @apply font-mono;
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 500;
