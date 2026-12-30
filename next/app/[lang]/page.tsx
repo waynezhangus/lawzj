@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getDictionary, hasLocale } from '@/app/dictionaries/dictionaries';
+import OfficePreview from '@/app/ui/about/OfficePreview';
 import AboutSection from '@/app/ui/home/AboutSection';
 import ContactSection from '@/app/ui/home/ContactSection';
 import CredentialsSection from '@/app/ui/home/CredentialsSection';
@@ -30,7 +31,9 @@ export default async function HomePage(props: PageProps<'/[lang]'>) {
         lenses={home.hero.pillars}
         lensesAlt={home.hero.pillarsAlt}
       />
-      <AboutSection about={home.about} />
+      <AboutSection about={home.about}>
+        <OfficePreview office={dict.pages.about.office} lang={lang} />
+      </AboutSection>
       <StrengthsSection strengths={home.strengths} pillars={home.hero.pillars} />
       <PracticeSection practice={home.practiceAreas} />
       <CredentialsSection qualifications={home.qualifications} capabilities={home.capabilities} />

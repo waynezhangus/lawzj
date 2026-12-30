@@ -8,9 +8,8 @@
     "logoSubtitle": "ZhuoJian (Dalian) Law Firm",
     "nav": {
       "about": "关于卓建",
-      "aboutHeadquarters": "总所介绍",
       "aboutDalian": "大连分所",
-      "aboutLocations": "办公网络",
+      "aboutNetwork": "全国网络",
       "aboutClients": "客户与荣誉",
       "aboutQualifications": "资质证书",
       "professionals": "专业团队",
@@ -122,8 +121,8 @@
       "title": "依托全国布局，深耕本地服务",
       "paragraphs": [
         "卓建（大连）律师事务所系广东卓建律师事务所分支机构，依托总所全国布局与专业资源，构建本地化高水平法律服务团队。",
-        "卓建律师事务所成立于2007年，总部位于深圳CBD，现已在全国及海外设立多家分支机构，持续推进国际化发展，并已取得省一级破产管理人、专利代理、商标代理等重要资质。",
-        "大连分所坚持“不求最大，但求最精”的发展理念，突出“法律 + 财务 + 税务”一体化服务模式，为客户提供专业、勤勉、高效的综合法律服务。"
+        "大连分所坚持“不求最大，但求最精”的发展理念，突出“法律 + 财务 + 税务”一体化服务模式，为客户提供专业、勤勉、高效的综合法律服务。",
+        "卓建律师事务所成立于2007年，总部位于深圳CBD，现已在全国及海外设立多家分支机构，持续推进国际化发展，并已取得省一级破产管理人、专利代理、商标代理等重要资质。"
       ],
       "dalian": {
         "label": "立足大连",
@@ -301,32 +300,6 @@
       "call": "致电大连办公室"
     },
     "about": {
-      "label": "WHO WE ARE",
-      "description": "卓建（大连）律师事务所系广东卓建律师事务所分支机构，以“法律 + 财务 + 税务”一体化服务模式，为企业与个人提供专业、勤勉、高效的综合法律服务。",
-      "exploreLabel": "EXPLORE",
-      "exploreTitle": "进一步了解卓建",
-      "cards": {
-        "headquarters": "成立于2007年，总部位于深圳CBD，在全国及海外设有分支机构。",
-        "dalian": "立足大连、服务东北，坚持“不求最大，但求最精”的发展理念。",
-        "locations": "大连办公室的地址与联系方式，以及卓建的全国办公网络。",
-        "clients": "我们服务的客户，以及卓建获得的认可。",
-        "qualifications": "破产管理人、专利代理、商标代理等专业资质。"
-      }
-    },
-    "headquarters": {
-      "label": "HEADQUARTERS",
-      "description": "广东卓建律师事务所，总部位于深圳CBD，是大连分所背后的全国资源与专业支持。",
-      "introLabel": "GUANGDONG ZHUOJIAN LAW FIRM",
-      "introTitle": "立足深圳，布局全国",
-      "paragraphs": [
-        "卓建律师事务所成立于2007年，总部位于深圳CBD。经过多年发展，已在全国及海外设立多家分支机构，并持续推进国际化发展。",
-        "依托全国网络与专业资源，总所与各分支机构协同办理跨区域案件与项目，为各地客户提供高效、专业的法律服务。"
-      ],
-      "qualificationsTitle": "总所资质",
-      "qualifications": ["省一级破产管理人资质", "专利代理资质", "商标代理资质"],
-      "website": "访问总所官网"
-    },
-    "dalian": {
       "label": "DALIAN OFFICE",
       "description": "立足大连、服务东北，以“法律 + 财务 + 税务”一体化服务模式，为客户提供专业、勤勉、高效的综合法律服务。",
       "introTitle": "依托总所资源，深耕本地服务",
@@ -343,6 +316,7 @@
         "label": "INSIDE THE OFFICE",
         "title": "走进大连分所",
         "description": "从前厅到办公区，这里是我们每天工作的地方。欢迎来访，与我们当面沟通。",
+        "more": "参观办公室",
         "entrance": {
           "title": "前厅",
           "text": "推开玻璃门，迎面是卓建标识与五尊瑞兽，底座上分别刻有唐、宋、元、明、清。"
@@ -363,19 +337,32 @@
         }
       }
     },
-    "locations": {
-      "label": "LOCATIONS",
-      "description": "卓建在全国及海外设有25家分支机构。大连分所依托这一网络，协同办理跨区域案件与项目。",
-      "dalianLabel": "大连办公室",
-      "hqLabel": "深圳总部",
-      "hqCity": "深圳",
-      "hqCityAlt": "SHENZHEN",
-      "hqDescription": "广东卓建律师事务所总部位于深圳CBD。",
-      "networkLabel": "全国及海外网络",
-      "networkCount": "25",
-      "networkUnit": "家分支机构",
-      "networkDescription": "分支机构遍布全国及海外。完整的办公网络名录正在整理中，详情可访问总所官网。",
-      "website": "访问总所官网"
+    "network": {
+      "label": "NATIONWIDE REACH",
+      "description": "立足大连，服务全国。依托广东卓建律师事务所及各地分支机构，大连分所可协同办理跨区域案件与项目。",
+      "introLabel": "ONE FIRM, NATIONWIDE",
+      "introTitle": "人在大连，案办全国",
+      "paragraphs": [
+        "大连分所是广东卓建律师事务所的分支机构。卓建成立于2007年，总部位于深圳CBD，已在全国及海外设立多家分支机构，并持续推进国际化发展。",
+        "依托这一网络与专业资源，大连分所与总所及各地分支机构协同办理跨区域案件与项目，为客户提供高效、专业的法律服务。"
+      ],
+      "headquarters": "深圳总部",
+      "stepsLabel": "HOW WE WORK",
+      "stepsTitle": "跨区域案件，我们这样办理",
+      "steps": [
+        {
+          "title": "大连团队对接",
+          "description": "由大连分所的律师了解您的需求，并作为您的日常联系人。"
+        },
+        {
+          "title": "全国资源协同",
+          "description": "案件涉及其他地区时，由总所及当地分支机构协同配合。"
+        },
+        {
+          "title": "一体化方案",
+          "description": "法律、财务与税务视角贯穿始终，形成完整的解决方案。"
+        }
+      ]
     },
     "clients": {
       "label": "CLIENTS & HONORS",

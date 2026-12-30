@@ -5,7 +5,7 @@ import entrance from './photos/entrance.jpg';
 import oathWall from './photos/oath-wall.jpg';
 import workspace from './photos/workspace.jpg';
 
-type Office = Dictionary['pages']['dalian']['office'];
+type Office = Dictionary['pages']['about']['office'];
 
 interface PhotoProps {
   index: number;
@@ -57,7 +57,10 @@ export default function OfficeTour({ office, lang }: { office: Office; lang: str
   const wide = '(min-width: 1280px) 805px, (min-width: 1024px) 64vw, 92vw';
 
   return (
-    <section className="relative isolate overflow-hidden bg-ink py-24 text-white sm:py-32">
+    <section
+      id="office"
+      className="relative isolate scroll-mt-16 overflow-hidden bg-ink py-24 text-white sm:py-32"
+    >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid absolute inset-0 mask-[linear-gradient(to_bottom,black,transparent_65%)]" />
         <div className="absolute -left-48 -top-24 size-160 rounded-full bg-[radial-gradient(closest-side,rgb(29_88_140/0.4),transparent)]" />

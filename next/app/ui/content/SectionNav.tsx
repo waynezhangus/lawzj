@@ -13,7 +13,11 @@ interface SectionNavProps {
 /** Pills linking a section's overview and its sub-pages, for the page hero. */
 export default function SectionNav({ dict, lang, section, current }: SectionNavProps) {
   const item = getNavSection(lang, dict.header.nav, section);
-  const links = [{ href: item.href, label: dict.pages.overview }, ...item.children];
+  // About has no separate overview: its first sub-page is the section's main page.
+  const hasOverview = item.children.every(child => child.href !== item.href);
+  const links = hasOverview
+    ? [{ href: item.href, label: dict.pages.overview }, ...item.children]
+    : item.children;
 
   return (
     <nav

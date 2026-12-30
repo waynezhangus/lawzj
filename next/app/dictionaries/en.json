@@ -8,9 +8,8 @@
     "logoSubtitle": "ZhuoJian (Dalian) Law Firm",
     "nav": {
       "about": "About Us",
-      "aboutHeadquarters": "Headquarters",
       "aboutDalian": "Dalian Office",
-      "aboutLocations": "Locations",
+      "aboutNetwork": "National Network",
       "aboutClients": "Clients & Honors",
       "aboutQualifications": "Qualifications",
       "professionals": "Professionals",
@@ -122,8 +121,8 @@
       "title": "National Network, Local Expertise",
       "paragraphs": [
         "ZhuoJian (Dalian) Law Firm is a branch of Guangdong ZhuoJian Law Firm. Leveraging the headquarters' national network and professional resources, we have built a high-level localized legal service team.",
-        "Founded in 2007 and headquartered in the Shenzhen CBD, ZhuoJian Law Firm has established multiple branches domestically and overseas. We continue to advance our international development and have obtained vital qualifications, including Provincial Level 1 Bankruptcy Administrator, Patent Agency, and Trademark Agency.",
-        "The Dalian branch adheres to the development philosophy of 'seeking excellence over size.' We emphasize an integrated 'Legal + Financial + Tax' service model to provide clients with professional, diligent, and efficient comprehensive legal services."
+        "The Dalian branch adheres to the development philosophy of 'seeking excellence over size.' We emphasize an integrated 'Legal + Financial + Tax' service model to provide clients with professional, diligent, and efficient comprehensive legal services.",
+        "Founded in 2007 and headquartered in the Shenzhen CBD, ZhuoJian Law Firm has established multiple branches domestically and overseas. We continue to advance our international development and have obtained vital qualifications, including Provincial Level 1 Bankruptcy Administrator, Patent Agency, and Trademark Agency."
       ],
       "dalian": {
         "label": "Rooted in Dalian",
@@ -305,36 +304,6 @@
       "call": "Call the Dalian office"
     },
     "about": {
-      "label": "WHO WE ARE",
-      "description": "ZhuoJian (Dalian) Law Firm is a branch of Guangdong ZhuoJian Law Firm. Through an integrated legal, financial and tax model, we give businesses and individuals professional, diligent and efficient legal services.",
-      "exploreLabel": "EXPLORE",
-      "exploreTitle": "Learn more about ZhuoJian",
-      "cards": {
-        "headquarters": "Founded in 2007 and headquartered in the Shenzhen CBD, with branches across China and overseas.",
-        "dalian": "Rooted in Dalian and serving Northeast China, guided by 'not the largest, but the finest'.",
-        "locations": "How to find and reach our Dalian office, and ZhuoJian's national network.",
-        "clients": "The clients we serve and the recognition ZhuoJian has received.",
-        "qualifications": "Bankruptcy administrator, patent agency, trademark agency and other qualifications."
-      }
-    },
-    "headquarters": {
-      "label": "HEADQUARTERS",
-      "description": "Guangdong ZhuoJian Law Firm, headquartered in the Shenzhen CBD, provides the national resources and expertise behind our Dalian office.",
-      "introLabel": "GUANGDONG ZHUOJIAN LAW FIRM",
-      "introTitle": "Based in Shenzhen, present nationwide",
-      "paragraphs": [
-        "ZhuoJian Law Firm was founded in 2007 and is headquartered in the Shenzhen CBD. It has since opened branches across China and overseas, and continues to grow internationally.",
-        "With a national network and shared professional resources, the headquarters and its branches work together on cross-regional cases and projects, giving clients efficient, professional service wherever they are."
-      ],
-      "qualificationsTitle": "Headquarters qualifications",
-      "qualifications": [
-        "Provincial Level 1 Bankruptcy Administrator",
-        "Patent Agency Qualification",
-        "Trademark Agency Qualification"
-      ],
-      "website": "Visit the headquarters website"
-    },
-    "dalian": {
       "label": "DALIAN OFFICE",
       "description": "Rooted in Dalian and serving Northeast China, we combine legal, financial and tax expertise to deliver professional, diligent and efficient legal services.",
       "introTitle": "National resources, local focus",
@@ -351,6 +320,7 @@
         "label": "INSIDE THE OFFICE",
         "title": "Step inside our office",
         "description": "From the entrance hall to the workspace, this is where we work every day. You are welcome to visit and talk with us in person.",
+        "more": "See the office",
         "entrance": {
           "title": "Entrance hall",
           "text": "Behind the glass doors, the firm’s name hangs above five mythical beasts on plinths marked Tang, Song, Yuan, Ming and Qing."
@@ -371,19 +341,32 @@
         }
       }
     },
-    "locations": {
-      "label": "LOCATIONS",
-      "description": "ZhuoJian has 25 branches in China and overseas. The Dalian office draws on this network to handle cross-regional cases and projects.",
-      "dalianLabel": "Dalian Office",
-      "hqLabel": "Shenzhen Headquarters",
-      "hqCity": "Shenzhen",
-      "hqCityAlt": "深圳",
-      "hqDescription": "Guangdong ZhuoJian Law Firm is headquartered in the Shenzhen CBD.",
-      "networkLabel": "National & overseas network",
-      "networkCount": "25",
-      "networkUnit": "branches",
-      "networkDescription": "Offices across China and overseas. We are still compiling the full directory; for details, visit the headquarters website.",
-      "website": "Visit the headquarters website"
+    "network": {
+      "label": "NATIONWIDE REACH",
+      "description": "Based in Dalian, working nationwide. Backed by Guangdong ZhuoJian Law Firm and its branches, the Dalian office can take on cross-regional cases and projects.",
+      "introLabel": "ONE FIRM, NATIONWIDE",
+      "introTitle": "Based in Dalian, at work nationwide",
+      "paragraphs": [
+        "The Dalian office is a branch of Guangdong ZhuoJian Law Firm, which was founded in 2007, is headquartered in the Shenzhen CBD and has branches across China and overseas.",
+        "Drawing on this network and its professional resources, the Dalian office works with the headquarters and local branches on cross-regional cases and projects, giving clients efficient, professional service."
+      ],
+      "headquarters": "Shenzhen Headquarters",
+      "stepsLabel": "HOW WE WORK",
+      "stepsTitle": "How we handle cases nationwide",
+      "steps": [
+        {
+          "title": "Your team in Dalian",
+          "description": "Lawyers in our Dalian office learn what you need and remain your day-to-day contact."
+        },
+        {
+          "title": "Support nationwide",
+          "description": "When a matter reaches other regions, the headquarters and local branches work alongside us."
+        },
+        {
+          "title": "One integrated solution",
+          "description": "Legal, financial and tax perspectives run throughout and come together in one complete solution."
+        }
+      ]
     },
     "clients": {
       "label": "CLIENTS & HONORS",

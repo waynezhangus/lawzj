@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { delay, type Home } from './utils';
 
 type About = Home['about'];
@@ -128,7 +128,13 @@ export function PhilosophyPanel({ about }: { about: About }) {
   );
 }
 
-export default function AboutSection({ about }: { about: About }) {
+interface AboutSectionProps {
+  about: About;
+  /** Shown between the introduction and the philosophy, e.g. office photos. */
+  children?: ReactNode;
+}
+
+export default function AboutSection({ about, children }: AboutSectionProps) {
   return (
     <section id="about" className="scroll-mt-16 bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -153,6 +159,8 @@ export default function AboutSection({ about }: { about: About }) {
             <DalianCard dalian={about.dalian} />
           </div>
         </div>
+
+        {children && <div className="mt-20 sm:mt-24">{children}</div>}
 
         {/* Philosophy & commitments */}
         <div className="mt-20 sm:mt-24" data-reveal>

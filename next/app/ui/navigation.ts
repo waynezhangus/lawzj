@@ -19,9 +19,9 @@ export function getNavItems(lang: string, nav: Dictionary['header']['nav']): Nav
       href: `/${lang}/about`,
       label: nav.about,
       children: [
-        { href: `/${lang}/about/headquarters`, label: nav.aboutHeadquarters },
-        { href: `/${lang}/about/dalian`, label: nav.aboutDalian },
-        { href: `/${lang}/about/locations`, label: nav.aboutLocations },
+        // This is the Dalian office's site, so its page is the section's main page.
+        { href: `/${lang}/about`, label: nav.aboutDalian },
+        { href: `/${lang}/about/network`, label: nav.aboutNetwork },
         { href: `/${lang}/about/clients`, label: nav.aboutClients },
         { href: `/${lang}/about/qualifications`, label: nav.aboutQualifications },
       ],
@@ -43,19 +43,16 @@ export function getNavItems(lang: string, nav: Dictionary['header']['nav']): Nav
 /** This site's public address, for robots.txt and the sitemap. */
 export const SITE_URL = 'https://lawdl.cn';
 
-/** The headquarters' (Guangdong ZhuoJian Law Firm's) own website. */
-export const HQ_WEBSITE = 'https://www.lawzj.cn/';
-
 export type NavSection = 'about' | 'expertise';
 
-/** A header entry that has sub-pages, e.g. About with Headquarters, Dalian Office, ... */
+/** A header entry that has sub-pages, e.g. About with Dalian Office, National Network, ... */
 export function getNavSection(lang: string, nav: Dictionary['header']['nav'], section: NavSection) {
   const item = getNavItems(lang, nav).find(i => i.href === `/${lang}/${section}`);
   if (!item?.children) throw new Error(`No header section with sub-pages: ${section}`);
   return { ...item, children: item.children };
 }
 
-/** Last path segment, e.g. /zh/about/dalian -> dalian. */
+/** Last path segment, e.g. /zh/about/network -> network. */
 export const lastSegment = (href: string) => href.slice(href.lastIndexOf('/') + 1);
 
 /** Replaces the locale segment of a path, e.g. /zh/about -> /en/about. */

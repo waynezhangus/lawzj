@@ -7,9 +7,7 @@ import { LANGUAGES, SITE_URL } from '@/app/ui/navigation';
 const PAGES = [
   '',
   '/about',
-  '/about/headquarters',
-  '/about/dalian',
-  '/about/locations',
+  '/about/network',
   '/about/qualifications',
   '/professionals',
   '/expertise',
